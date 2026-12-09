@@ -920,10 +920,7 @@ impl RegistrationLock {
 /// Released automatically by the OS kernel when toggled OFF, when the app exits (`⌘Q` / crash),
 /// or across a machine reboot — keeping the lock file inode stable just like `RegistrationLock`.
 pub struct GuestAccessLease {
-    #[cfg(unix)]
     _file: fs::File,
-    #[cfg(not(unix))]
-    marker: PathBuf,
 }
 
 impl GuestAccessLease {
@@ -946,19 +943,39 @@ impl GuestAccessLease {
         Ok(Self { _file: file })
     }
 
-    #[cfg(not(unix))]
+    #[cfg(windows)]
+    pub fn acquire(state_dir: &Path) -> Result<Self, CloudError> {
+        use std::os::windows::fs::OpenOptionsExt;
+        fs::create_dir_all(state_dir).map_err(|e| format!("无法创建状态目录：{e}"))?;
+        // Clean up any stale pre-0.8.218 static marker so crashed installs self-heal immediately.
+        let _ = fs::remove_file(state_dir.join("guest-access.active"));
+        let path = state_dir.join("guest-access.lock");
+        match fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .share_mode(0)
+            .open(&path)
+        {
+            Ok(file) => Ok(Self { _file: file }),
+            Err(err) if err.raw_os_error() == Some(32) => {
+                Err("另一个窗口已开启临时远程连接".into())
+            }
+            Err(err) => Err(format!("无法打开临时访问锁：{err}")),
+        }
+    }
+
+    #[cfg(not(any(unix, windows)))]
     pub fn acquire(state_dir: &Path) -> Result<Self, CloudError> {
         fs::create_dir_all(state_dir).map_err(|e| format!("无法创建状态目录：{e}"))?;
-        let marker = state_dir.join("guest-access.active");
-        fs::write(&marker, b"1").map_err(|e| format!("无法写入临时访问状态：{e}"))?;
-        Ok(Self { marker })
-    }
-}
-
-#[cfg(not(unix))]
-impl Drop for GuestAccessLease {
-    fn drop(&mut self) {
-        let _ = fs::remove_file(&self.marker);
+        let path = state_dir.join("guest-access.lock");
+        let file = fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .open(&path)
+            .map_err(|e| format!("无法打开临时访问锁：{e}"))?;
+        Ok(Self { _file: file })
     }
 }
 
@@ -985,9 +1002,23 @@ pub fn guest_access_active(state_dir: &Path) -> bool {
             false
         }
     }
-    #[cfg(not(unix))]
+    #[cfg(windows)]
     {
-        state_dir.join("guest-access.active").exists()
+        use std::os::windows::fs::OpenOptionsExt;
+        let _ = fs::remove_file(state_dir.join("guest-access.active"));
+        let path = state_dir.join("guest-access.lock");
+        if !path.exists() {
+            return false;
+        }
+        match fs::OpenOptions::new().read(true).share_mode(0).open(&path) {
+            Ok(_) => false,
+            Err(err) => err.raw_os_error() == Some(32),
+        }
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        let _ = state_dir;
+        false
     }
 }
 

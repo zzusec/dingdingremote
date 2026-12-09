@@ -19,13 +19,28 @@ fn agent_path(home: &Path) -> PathBuf {
     home.join("Library/LaunchAgents").join(format!("{LABEL}.plist"))
 }
 
+fn xml_escape(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    for ch in raw.chars() {
+        match ch {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&apos;"),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
 fn plist_contents(app_root: &Path, home: &Path) -> String {
-    let daemon = app_root.join("Contents/MacOS/rc-daemon");
-    let host = app_root.join("Contents/MacOS/rc-host");
-    let socket = home.join(".remotecraft/daemon.sock");
-    let log = home.join(".remotecraft/daemon.log");
+    let daemon = xml_escape(&app_root.join("Contents/MacOS/rc-daemon").to_string_lossy());
+    let host = xml_escape(&app_root.join("Contents/MacOS/rc-host").to_string_lossy());
+    let socket = xml_escape(&home.join(".remotecraft/daemon.sock").to_string_lossy());
+    let log = xml_escape(&home.join(".remotecraft/daemon.log").to_string_lossy());
     // rc-host's (much larger) output, kept to a bounded size by rc-daemon itself.
-    let host_log = home.join(".remotecraft/host.log");
+    let host_log = xml_escape(&home.join(".remotecraft/host.log").to_string_lossy());
     format!(
         r#"<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -60,12 +75,12 @@ fn plist_contents(app_root: &Path, home: &Path) -> String {
 </dict>
 </plist>
 "#,
-        daemon.display(),
-        socket.display(),
-        host.display(),
-        host_log.display(),
-        log.display(),
-        log.display()
+        daemon,
+        socket,
+        host,
+        host_log,
+        log,
+        log
     )
 }
 
@@ -203,14 +218,30 @@ pub fn ensure_background_service() -> Result<String, String> {
     }
     #[cfg(target_os = "linux")]
     {
-        let addr = format!("127.0.0.1:{DAEMON_IPC_PORT}");
-        if let Ok(sock) = addr.parse::<std::net::SocketAddr>() {
-            if std::net::TcpStream::connect_timeout(&sock, std::time::Duration::from_millis(80)).is_ok() {
-                return Ok("Linux rc-daemon already running".into());
-            }
-        }
         if let Ok(exe) = std::env::current_exe() {
             if let Some(dir) = exe.parent() {
+                let current_version = build_id(dir);
+                let version_marker = home_dir().map(|h| h.join(".remotecraft/daemon-version"));
+                let marker_matches = version_marker
+                    .as_ref()
+                    .and_then(|p| std::fs::read_to_string(p).ok())
+                    .map(|v| v.trim() == current_version)
+                    .unwrap_or(false);
+                let addr = format!("127.0.0.1:{DAEMON_IPC_PORT}");
+                if marker_matches {
+                    if let Ok(sock) = addr.parse::<std::net::SocketAddr>() {
+                        if std::net::TcpStream::connect_timeout(
+                            &sock,
+                            std::time::Duration::from_millis(80),
+                        )
+                        .is_ok()
+                        {
+                            return Ok("Linux rc-daemon already running".into());
+                        }
+                    }
+                } else {
+                    let _ = request_daemon_stop();
+                }
                 let daemon_bin = dir.join("rc-daemon");
                 let host_bin = dir.join("rc-host");
                 if daemon_bin.exists() {
@@ -226,7 +257,14 @@ pub fn ensure_background_service() -> Result<String, String> {
                     cmd.stdin(std::process::Stdio::null())
                         .stdout(std::process::Stdio::null())
                         .stderr(std::process::Stdio::null());
-                    let _ = cmd.spawn();
+                    if cmd.spawn().is_ok() {
+                        if let Some(ref vm) = version_marker {
+                            if let Some(parent) = vm.parent() {
+                                let _ = std::fs::create_dir_all(parent);
+                            }
+                            let _ = std::fs::write(vm, &current_version);
+                        }
+                    }
                     return Ok("Linux rc-daemon spawned".into());
                 }
             }

@@ -130,11 +130,30 @@ pub(crate) fn quic_client_config(
     Ok(cfg)
 }
 
+#[cfg(unix)]
+fn tune_quic_udp_socket_buffers(sock: &std::net::UdpSocket) {
+    use std::os::fd::AsRawFd;
+    let fd = sock.as_raw_fd();
+    for target in [4 * 1024 * 1024i32, 2 * 1024 * 1024, 1024 * 1024] {
+        let len = std::mem::size_of::<i32>() as libc::socklen_t;
+        let ptr = (&target as *const i32).cast::<libc::c_void>();
+        unsafe {
+            let r1 = libc::setsockopt(fd, libc::SOL_SOCKET, libc::SO_RCVBUF, ptr, len);
+            let r2 = libc::setsockopt(fd, libc::SOL_SOCKET, libc::SO_SNDBUF, ptr, len);
+            if r1 == 0 && r2 == 0 {
+                break;
+            }
+        }
+    }
+}
+
 fn endpoint_on(
     sock: tokio::net::UdpSocket,
     server: Option<quinn::ServerConfig>,
 ) -> Result<quinn::Endpoint, CloudError> {
     let std_sock = sock.into_std().map_err(|e| format!("UDP 套接字转换失败：{e}"))?;
+    #[cfg(unix)]
+    tune_quic_udp_socket_buffers(&std_sock);
     quinn::Endpoint::new(
         quinn::EndpointConfig::default(),
         server,
@@ -208,33 +227,61 @@ pub(crate) async fn host_accept(
     for sock in socks {
         let endpoint = endpoint_on(sock, Some(server.clone()))?;
         tasks.spawn(async move {
-            // Keep taking connections until one proves it is the viewer.
-            while let Some(incoming) = endpoint.accept().await {
-                let remote = incoming.remote_address();
-                let Ok(Ok(conn)) = tokio::time::timeout(QUIC_HANDSHAKE_TIMEOUT, incoming).await
-                else {
-                    continue;
-                };
-                let accepted = tokio::time::timeout(PREAMBLE_TIMEOUT, async {
-                    let (send, mut recv) = conn.accept_bi().await.ok()?;
-                    let mut preamble = [0u8; 16];
-                    recv.read_exact(&mut preamble).await.ok()?;
-                    Some((send, recv, preamble))
-                })
-                .await;
-                match accepted {
-                    Ok(Some((send, recv, preamble)))
-                        if constant_time_eq(&preamble, &peer_token) =>
-                    {
-                        return Some((
-                            QuicControlStream { send, recv, _conn: conn, _endpoint: endpoint },
-                            remote,
-                        ));
+            let mut handshakes = tokio::task::JoinSet::new();
+            loop {
+                tokio::select! {
+                    maybe_inc = endpoint.accept(), if handshakes.len() < 8 => {
+                        let Some(incoming) = maybe_inc else {
+                            if handshakes.is_empty() {
+                                break;
+                            }
+                            if let Some(Ok(Some(found))) = handshakes.join_next().await {
+                                return Some(found);
+                            }
+                            continue;
+                        };
+                        let ep_clone = endpoint.clone();
+                        handshakes.spawn(async move {
+                            let remote = incoming.remote_address();
+                            let Ok(Ok(conn)) = tokio::time::timeout(QUIC_HANDSHAKE_TIMEOUT, incoming).await
+                            else {
+                                return None;
+                            };
+                            let accepted = tokio::time::timeout(PREAMBLE_TIMEOUT, async {
+                                let (send, mut recv) = conn.accept_bi().await.ok()?;
+                                let mut preamble = [0u8; 16];
+                                recv.read_exact(&mut preamble).await.ok()?;
+                                Some((send, recv, preamble))
+                            })
+                            .await;
+                            match accepted {
+                                Ok(Some((send, recv, preamble)))
+                                    if constant_time_eq(&preamble, &peer_token) =>
+                                {
+                                    Some((
+                                        QuicControlStream {
+                                            send,
+                                            recv,
+                                            _conn: conn,
+                                            _endpoint: ep_clone,
+                                        },
+                                        remote,
+                                    ))
+                                }
+                                _ => {
+                                    tracing::warn!("UDP control: dropped a connection from {remote} without the session token");
+                                    conn.close(quinn::VarInt::from_u32(1), b"denied");
+                                    None
+                                }
+                            }
+                        });
                     }
-                    _ => {
-                        tracing::warn!("UDP control: dropped a connection from {remote} without the session token");
-                        conn.close(quinn::VarInt::from_u32(1), b"denied");
+                    Some(joined) = handshakes.join_next(), if !handshakes.is_empty() => {
+                        if let Ok(Some(found)) = joined {
+                            return Some(found);
+                        }
                     }
+                    else => break,
                 }
             }
             None

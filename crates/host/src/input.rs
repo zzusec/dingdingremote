@@ -794,10 +794,14 @@ pub fn inject_on_display(ev:&InputEvent,width:u32,height:u32,display_id:u32) {
 pub struct ParticipantInputs {
     pub held_keys: HashSet<u16>,
     pub held_buttons: [bool; 3],
+    pub closed: bool,
 }
 
 impl ParticipantInputs {
-    pub fn record(&mut self, ev: &InputEvent) {
+    pub fn record(&mut self, ev: &InputEvent) -> bool {
+        if self.closed {
+            return false;
+        }
         match ev.kind {
             InputKind::KeyDown => {
                 self.held_keys.insert(ev.key_code);
@@ -817,12 +821,18 @@ impl ParticipantInputs {
             }
             InputKind::MouseMove | InputKind::Scroll => {}
         }
+        true
     }
 
     pub fn take_for_release(&mut self) -> (HashSet<u16>, [bool; 3]) {
         let keys = std::mem::take(&mut self.held_keys);
         let buttons = std::mem::replace(&mut self.held_buttons, [false; 3]);
         (keys, buttons)
+    }
+
+    pub fn close_and_take_for_release(&mut self) -> (HashSet<u16>, [bool; 3]) {
+        self.closed = true;
+        self.take_for_release()
     }
 }
 
