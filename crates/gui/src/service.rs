@@ -266,8 +266,16 @@ pub fn ensure_background_service() -> Result<String, String> {
             .map(|v| v.trim() == current_version)
             .unwrap_or(false);
         let already_loaded = run(&["print", &domain]);
-        if existing.as_deref() == Some(wanted.as_str()) && already_loaded && marker_matches {
-            return Ok("background service already installed".into());
+        if existing.as_deref() == Some(wanted.as_str()) && already_loaded {
+            if marker_matches {
+                return Ok("background service already installed".into());
+            }
+            // Binary upgraded with identical plist: atomically restart in-place via `kickstart -k`
+            // to avoid the asynchronous `bootout` -> `bootstrap` teardown race in launchd.
+            if run(&["kickstart", "-k", &domain]) {
+                let _ = std::fs::write(&version_marker, &current_version);
+                return Ok("background service upgraded".into());
+            }
         }
 
         if let Some(parent) = path.parent() {
@@ -276,7 +284,13 @@ pub fn ensure_background_service() -> Result<String, String> {
         std::fs::write(&path, &wanted).map_err(|e| format!("write agent plist: {e}"))?;
 
         if already_loaded {
-            let _ = run(&["bootout", &format!("gui/{uid}/{LABEL}")]);
+            let _ = run(&["bootout", &domain]);
+            for _ in 0..15 {
+                if !run(&["print", &domain]) {
+                    break;
+                }
+                std::thread::sleep(std::time::Duration::from_millis(100));
+            }
         }
         if run(&["bootstrap", &format!("gui/{uid}"), path.to_str().unwrap_or_default()]) {
             let _ = run(&["kickstart", "-k", &domain]);
@@ -285,6 +299,8 @@ pub fn ensure_background_service() -> Result<String, String> {
         }
         // Older launchctl on some systems still accepts `load -w`.
         if run(&["load", "-w", path.to_str().unwrap_or_default()]) {
+            let _ = run(&["kickstart", "-k", &domain]);
+            let _ = std::fs::write(&version_marker, &current_version);
             return Ok("background service loaded".into());
         }
         Err("launchctl refused to load the background service".into())
@@ -328,13 +344,18 @@ pub fn disable_background_service() -> Result<String, String> {
     }
 }
 
-/// Whether any `rc-host --cloud` is already serving this Mac (agent- or window-owned).
+/// Whether an `rc-host --cloud` holds the kernel lock for `state_dir`.
+pub fn cloud_host_running_in(state_dir: &Path) -> bool {
+    remotecraft_cloud::rendezvous::cloud_host_active(state_dir)
+}
+
+/// Whether any `rc-host --cloud` is already serving the current default state directory.
+#[allow(dead_code)]
 pub fn cloud_host_running() -> bool {
-    std::process::Command::new("pgrep")
-        .args(["-f", "rc-host --cloud"])
-        .output()
-        .map(|out| out.status.success() && !out.stdout.is_empty())
-        .unwrap_or(false)
+    let dir = std::env::var_os("RC_STATE_DIR")
+        .map(PathBuf::from)
+        .or_else(|| home_dir().map(|h| h.join(".remotecraft")));
+    dir.as_deref().is_some_and(cloud_host_running_in)
 }
 
 /// Whether the agent plist is installed for this user (it may still be starting).
@@ -342,6 +363,12 @@ pub fn agent_installed() -> bool {
     home_dir()
         .map(|home| agent_path(&home).exists())
         .unwrap_or(false)
+}
+
+/// Whether the installed LaunchAgent manages `state_dir` (i.e. `state_dir == ~/.remotecraft`).
+pub fn agent_installed_for(state_dir: &Path) -> bool {
+    agent_installed()
+        && home_dir().is_some_and(|home| home.join(".remotecraft") == state_dir)
 }
 
 /// Read the daemon's published state: `Some(true)` when it currently serves this Mac.

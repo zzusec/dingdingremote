@@ -991,6 +991,127 @@ pub fn guest_access_active(state_dir: &Path) -> bool {
     }
 }
 
+/// Kernel-released exclusive lease held by the active `rc-host --cloud` serving `state_dir`.
+///
+/// Scoped strictly to `state_dir/cloud-host.lock` (never a global `pgrep` / `tasklist` scan),
+/// so isolated/temp `RC_STATE_DIR` instances can never trick `rc-daemon` into leaving the real
+/// user profile without a running host, and kernel automatic lock release on process termination
+/// prevents stale PID false positives.
+pub struct CloudHostLease {
+    _file: fs::File,
+}
+
+impl CloudHostLease {
+    pub fn try_acquire(state_dir: &Path) -> Result<Option<Self>, CloudError> {
+        fs::create_dir_all(state_dir).map_err(|e| format!("无法创建状态目录：{e}"))?;
+        let lock_path = state_dir.join("cloud-host.lock");
+        #[cfg(unix)]
+        {
+            use std::os::{fd::AsRawFd, unix::fs::OpenOptionsExt};
+            let file = fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create(true)
+                .mode(0o600)
+                .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+                .open(&lock_path)
+                .map_err(|e| format!("无法打开云被控实例锁：{e}"))?;
+            if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+                let err = std::io::Error::last_os_error();
+                if err.kind() == std::io::ErrorKind::WouldBlock {
+                    return Ok(None);
+                }
+                return Err(format!("获取云被控实例锁失败：{err}"));
+            }
+            let _ = fs::write(
+                state_dir.join("cloud-host.pid"),
+                format!("{}\n", std::process::id()),
+            );
+            Ok(Some(Self { _file: file }))
+        }
+        #[cfg(windows)]
+        {
+            use std::os::windows::fs::OpenOptionsExt;
+            match fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create(true)
+                .share_mode(0)
+                .open(&lock_path)
+            {
+                Ok(file) => {
+                    let _ = fs::write(
+                        state_dir.join("cloud-host.pid"),
+                        format!("{}\n", std::process::id()),
+                    );
+                    Ok(Some(Self { _file: file }))
+                }
+                Err(err) if err.raw_os_error() == Some(32) => Ok(None),
+                Err(err) => Err(format!("无法打开云被控实例锁：{err}")),
+            }
+        }
+        #[cfg(not(any(unix, windows)))]
+        {
+            let file = fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create(true)
+                .open(&lock_path)
+                .map_err(|e| format!("无法打开云被控实例锁：{e}"))?;
+            let _ = fs::write(
+                state_dir.join("cloud-host.pid"),
+                format!("{}\n", std::process::id()),
+            );
+            Ok(Some(Self { _file: file }))
+        }
+    }
+}
+
+/// Whether an active `rc-host --cloud` process currently holds the kernel lock for `state_dir`.
+pub fn cloud_host_active(state_dir: &Path) -> bool {
+    let lock_path = state_dir.join("cloud-host.lock");
+    #[cfg(unix)]
+    {
+        use std::os::{fd::AsRawFd, unix::fs::OpenOptionsExt};
+        let Ok(file) = fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+            .open(&lock_path)
+        else {
+            return false;
+        };
+        if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+            std::io::Error::last_os_error().kind() == std::io::ErrorKind::WouldBlock
+        } else {
+            unsafe {
+                let _ = libc::flock(file.as_raw_fd(), libc::LOCK_UN);
+            }
+            false
+        }
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        if !lock_path.exists() {
+            return false;
+        }
+        match fs::OpenOptions::new()
+            .read(true)
+            .share_mode(0)
+            .open(&lock_path)
+        {
+            Ok(_) => false,
+            Err(err) => err.raw_os_error() == Some(32),
+        }
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        let _ = lock_path;
+        false
+    }
+}
+
 struct KnownHostsLock {
     #[cfg(unix)]
     _file: fs::File,
