@@ -120,6 +120,17 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
         got = await (await self.client.get("/v1/stun")).json()
         self.assertEqual(got, {"servers": ["rv.example.com:3478"]})
 
+    async def test_a12_app_cleanup_closes_sqlite_connection(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory() as td:
+            local_state = State(Path(td), KEY, "rv.example.com", 3478)
+            local_client = TestClient(TestServer(create_app(local_state)))
+            await local_client.start_server()
+            self.assertEqual((await local_client.get("/healthz")).status, 200)
+            await local_client.close()
+            with self.assertRaises(sqlite3.ProgrammingError):
+                local_state.store.db.execute("SELECT 1")
+
 
 class StunTests(unittest.TestCase):
     def decode(self, reply, txid):

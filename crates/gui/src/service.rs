@@ -129,23 +129,30 @@ fn daemon_log() -> Option<std::fs::File> {
     std::fs::OpenOptions::new().create(true).append(true).open(path).ok()
 }
 
+pub(crate) fn resolve_sibling_windows_daemon(exe_path: &Path) -> Result<(PathBuf, PathBuf), String> {
+    let dir = exe_path
+        .parent()
+        .map(Path::to_path_buf)
+        .ok_or_else(|| format!("executable has no parent directory: {}", exe_path.display()))?;
+    let daemon_exe = dir.join("rc-daemon.exe");
+    if !daemon_exe.is_file() {
+        return Err(format!(
+            "missing required background service binary rc-daemon.exe beside executable (expected {})",
+            daemon_exe.display()
+        ));
+    }
+    Ok((dir, daemon_exe))
+}
+
 /// Install or repair the LaunchAgent (macOS) or ensure `rc-daemon.exe` is running (Windows).
 #[cfg_attr(windows, allow(unreachable_code))]
 pub fn ensure_background_service() -> Result<String, String> {
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
-        let Some((dir, daemon_exe)) = std::env::current_exe()
-            .ok()
-            .and_then(|exe| exe.parent().map(Path::to_path_buf))
-            .map(|dir| {
-                let daemon_exe = dir.join("rc-daemon.exe");
-                (dir, daemon_exe)
-            })
-            .filter(|(_, daemon_exe)| daemon_exe.exists())
-        else {
-            return Ok("skipped: rc-daemon.exe not beside executable".into());
-        };
+        let current_exe = std::env::current_exe()
+            .map_err(|e| format!("failed to locate current executable: {e}"))?;
+        let (dir, daemon_exe) = resolve_sibling_windows_daemon(&current_exe)?;
         let current_version = build_id(&dir);
         let version_marker = home_dir().map(|h| h.join(".remotecraft/daemon-version"));
         let marker_matches = version_marker
@@ -284,6 +291,43 @@ pub fn ensure_background_service() -> Result<String, String> {
     }
 }
 
+/// Disable and unload the background LaunchAgent (macOS) or stop `rc-daemon.exe` (Windows)
+/// when the user turns off `auto_start_sharing` in Settings.
+pub fn disable_background_service() -> Result<String, String> {
+    let _ = request_daemon_stop();
+    #[cfg(target_os = "macos")]
+    {
+        if let Some(home) = home_dir() {
+            let path = agent_path(&home);
+            if let Some(uid) = Command::new("/usr/bin/id")
+                .arg("-u")
+                .output()
+                .ok()
+                .and_then(|out| String::from_utf8(out.stdout).ok())
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+            {
+                let _ = run(&["bootout", &format!("gui/{uid}/{LABEL}")]);
+            }
+            let _ = std::fs::remove_file(&path);
+        }
+        return Ok("background service disabled".into());
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        let _ = Command::new("taskkill")
+            .args(["/F", "/IM", "rc-daemon.exe", "/IM", "rc-host.exe"])
+            .creation_flags(0x0800_0000)
+            .status();
+        return Ok("Windows background service stopped".into());
+    }
+    #[cfg(not(any(target_os = "macos", windows)))]
+    {
+        Ok("background service not installed on this platform".into())
+    }
+}
+
 /// Whether any `rc-host --cloud` is already serving this Mac (agent- or window-owned).
 pub fn cloud_host_running() -> bool {
     std::process::Command::new("pgrep")
@@ -356,6 +400,9 @@ pub fn clear_legacy_sharing_markers() {
 /// access severs any live guest session without waiting for the next poll tick.
 pub fn request_daemon_stop() -> bool {
     use std::io::Write;
+    let state_dir = std::env::var_os("RC_STATE_DIR")
+        .map(std::path::PathBuf::from)
+        .or_else(|| home_dir().map(|h| h.join(".remotecraft")));
     let addr = format!("127.0.0.1:{DAEMON_IPC_PORT}");
     let Ok(addr) = addr.parse() else {
         return false;
@@ -366,10 +413,22 @@ pub fn request_daemon_stop() -> bool {
         return false;
     };
     let _ = stream.set_write_timeout(Some(std::time::Duration::from_millis(300)));
+    let mut batch = Vec::new();
+    if let Some(tok) = state_dir
+        .as_ref()
+        .and_then(|d| std::fs::read_to_string(d.join("daemon-ipc.token")).ok())
+    {
+        let clean = tok.trim();
+        if clean.len() == 64 && clean.bytes().all(|b| b.is_ascii_hexdigit()) {
+            let auth_json = format!("{{\"Authenticate\":{{\"token\":\"{clean}\"}}}}");
+            batch.extend_from_slice(&(auth_json.len() as u32).to_be_bytes());
+            batch.extend_from_slice(auth_json.as_bytes());
+        }
+    }
     let payload = b"\"StopHost\"";
-    let mut frame = (payload.len() as u32).to_be_bytes().to_vec();
-    frame.extend_from_slice(payload);
-    stream.write_all(&frame).is_ok()
+    batch.extend_from_slice(&(payload.len() as u32).to_be_bytes());
+    batch.extend_from_slice(payload);
+    stream.write_all(&batch).is_ok()
 }
 
 
@@ -418,4 +477,26 @@ mod build_id_tests {
         assert_ne!(first, super::build_id(&dir));
         std::fs::remove_dir_all(&dir).unwrap();
     }
+
+    #[test]
+    fn a09_windows_daemon_lookup_fails_loudly_when_missing_beside_gui() {
+        let dir = std::env::temp_dir().join(format!("rc-a09-svc-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let gui_exe = dir.join("DDRemote.exe");
+        std::fs::write(&gui_exe, b"gui-stub").unwrap();
+
+        let err = super::resolve_sibling_windows_daemon(&gui_exe)
+            .expect_err("missing rc-daemon.exe must return an explicit error instead of skipping");
+        assert!(err.contains("rc-daemon.exe"), "unexpected error: {err}");
+
+        let daemon_exe = dir.join("rc-daemon.exe");
+        std::fs::write(&daemon_exe, b"daemon-stub").unwrap();
+        let (resolved_dir, resolved_daemon) =
+            super::resolve_sibling_windows_daemon(&gui_exe).expect("sibling rc-daemon.exe resolves");
+        assert_eq!(resolved_dir, dir);
+        assert_eq!(resolved_daemon, daemon_exe);
+
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
 }

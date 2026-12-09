@@ -2,6 +2,7 @@
 name = "remotecraft-viewer"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 
 [[bin]]
 name = "rc-viewer"

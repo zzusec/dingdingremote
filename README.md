@@ -6,10 +6,8 @@
 
 ## 界面预览
 
-### 桌面客户端
-
 <p align="center">
-  <img src="docs/screenshots/desktop-connect-light.png" alt="叮叮远程桌面端 — 远程连接工作台" width="100%" />
+  <img src="docs/screenshots/desktop-connect.png" alt="叮叮远程 — 远程连接工作台" width="100%" />
 </p>
 
 <table>
@@ -17,46 +15,12 @@
     <td width="50%" align="center">
       <img src="docs/screenshots/desktop-my-devices.png" alt="我的设备 — 跨平台设备管理与快捷远控" width="100%" />
       <br />
-      <sub><b>我的设备与一键远控操作</b></sub>
+      <sub><b>我的设备与快捷远控操作</b></sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/desktop-device-dark.png" alt="本机设备与连接码保护（深色主题）" width="100%" />
+      <img src="docs/screenshots/desktop-this-device.png" alt="本机设备 — 连接码与无人值守安全策略" width="100%" />
       <br />
-      <sub><b>本机设备与动态连接码（深色外观）</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/desktop-selfhost-settings.png" alt="自建服务器与界面配置" width="100%" />
-      <br />
-      <sub><b>自建服务器配置与界面定制</b></sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/desktop-connect-en.png" alt="多语言界面与连接码校验弹窗" width="100%" />
-      <br />
-      <sub><b>多语言界面与连接码校验弹窗</b></sub>
-    </td>
-  </tr>
-</table>
-
-### 移动客户端
-
-<table>
-  <tr>
-    <td width="33%" align="center">
-      <img src="docs/screenshots/mobile-devices.png" alt="移动端可控设备与快捷操作菜单" width="100%" />
-      <br />
-      <sub><b>可控设备与底部快捷菜单</b></sub>
-    </td>
-    <td width="33%" align="center">
-      <img src="docs/screenshots/mobile-assist.png" alt="移动端远程协助与最近连接" width="100%" />
-      <br />
-      <sub><b>远程协助与最近连接</b></sub>
-    </td>
-    <td width="33%" align="center">
-      <img src="docs/screenshots/mobile-session-panel.png" alt="移动端远控会话画质与触控面板" width="100%" />
-      <br />
-      <sub><b>远控会话画质与触控面板</b></sub>
+      <sub><b>本机设备与无人值守安全策略</b></sub>
     </td>
   </tr>
 </table>
@@ -111,7 +75,7 @@ cat /etc/ddremote-server/client.json    # 查看客户端配置
 
 ## 从源码编译
 
-需要 Rust 1.75+、C/C++ 编译工具链与 Python 3.9+。
+需要 Rust 1.89+、C/C++ 编译工具链与 Python 3.9+。
 
 编译并测试客户端全部组件：
 

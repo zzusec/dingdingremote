@@ -6,10 +6,8 @@ Open-source remote desktop client and self-hosted UDP hole-punching rendezvous s
 
 ## Screenshots
 
-### Desktop Client
-
 <p align="center">
-  <img src="docs/screenshots/desktop-connect-en.png" alt="DingDing Remote Desktop — Remote Connect & Access Code Modal" width="100%" />
+  <img src="docs/screenshots/desktop-connect.png" alt="DingDing Remote — Remote Connect Workbench" width="100%" />
 </p>
 
 <table>
@@ -20,43 +18,9 @@ Open-source remote desktop client and self-hosted UDP hole-punching rendezvous s
       <sub><b>My Devices & Quick Remote Actions</b></sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/desktop-device-dark.png" alt="This Device & Access Code Protection (Dark Mode)" width="100%" />
+      <img src="docs/screenshots/desktop-this-device.png" alt="This Device — Access Code & Unattended Security Policy" width="100%" />
       <br />
-      <sub><b>This Device & Dynamic Access Code (Dark Theme)</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/desktop-selfhost-settings.png" alt="Self-Hosted Server & Appearance Settings" width="100%" />
-      <br />
-      <sub><b>Self-Hosted Server & Appearance Settings</b></sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/desktop-connect-light.png" alt="Remote Connect Workbench (Light Theme)" width="100%" />
-      <br />
-      <sub><b>Remote Connect Workbench (Light Theme)</b></sub>
-    </td>
-  </tr>
-</table>
-
-### Mobile Client
-
-<table>
-  <tr>
-    <td width="33%" align="center">
-      <img src="docs/screenshots/mobile-devices.png" alt="Mobile Device Roster & Action Sheet" width="100%" />
-      <br />
-      <sub><b>Device Roster & Quick Actions</b></sub>
-    </td>
-    <td width="33%" align="center">
-      <img src="docs/screenshots/mobile-assist.png" alt="Mobile Remote Assist & Recent Connections" width="100%" />
-      <br />
-      <sub><b>Remote Assist & Recent Hosts</b></sub>
-    </td>
-    <td width="33%" align="center">
-      <img src="docs/screenshots/mobile-session-panel.png" alt="Mobile In-Session Control Sheet" width="100%" />
-      <br />
-      <sub><b>In-Session Pointer & Quality Controls</b></sub>
+      <sub><b>This Device & Unattended Security Policy</b></sub>
     </td>
   </tr>
 </table>
@@ -111,7 +75,7 @@ Copy `/etc/ddremote-server/client.json` to each computer (or paste the one-line 
 
 ## Build from Source
 
-Requires Rust 1.75+, a C/C++ toolchain, and Python 3.9+.
+Requires Rust 1.89+, a C/C++ toolchain, and Python 3.9+.
 
 Build and test the client workspace:
 

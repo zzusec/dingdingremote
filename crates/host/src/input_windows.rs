@@ -249,7 +249,7 @@ mod imp {
                         mouseData: mouse_data,
                         dwFlags: flags,
                         time: 0,
-                        dwExtraInfo: 0,
+                        dwExtraInfo: 0x4444_524D,
                     },
                 },
             }
@@ -268,7 +268,7 @@ mod imp {
                             KEYEVENTF_KEYUP
                         },
                         time: 0,
-                        dwExtraInfo: 0,
+                        dwExtraInfo: 0x4444_524D,
                     },
                 },
             }

@@ -527,6 +527,11 @@ def stun_reply(data: bytes, ip: str, port: int) -> bytes | None:
 def create_app(state: State) -> web.Application:
     app = web.Application(client_max_size=MAX_BODY)
     app[STATE] = state
+
+    async def _close_store_on_cleanup(application: web.Application) -> None:
+        application[STATE].store.db.close()
+
+    app.on_cleanup.append(_close_store_on_cleanup)
     app.add_routes([
         web.get("/healthz", health),
         web.get("/v1/stun", stun_servers),

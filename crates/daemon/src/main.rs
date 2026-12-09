@@ -4,8 +4,8 @@
 
 use clap::Parser;
 use remotecraft_daemon::{
-    encode_msg, host_log::RotatingLog, read_msg, DaemonCommand, DaemonResponse, IPC_PORT,
-    SOCKET_PATH,
+    encode_msg, host_log::RotatingLog, load_or_create_ipc_token, read_msg, verify_ipc_token,
+    DaemonCommand, DaemonResponse, IPC_PORT, SOCKET_PATH,
 };
 use std::path::PathBuf;
 use std::process::Stdio;
@@ -124,10 +124,34 @@ async fn handle_stream<S: tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin>(
     mut stream: S,
     state: Arc<Mutex<DaemonState>>,
     shutdown_tx: tokio::sync::watch::Sender<bool>,
+    expected_token: Arc<String>,
+    mut authenticated: bool,
 ) {
     while let Ok(cmd) = read_msg::<DaemonCommand>(&mut stream).await {
+        if let DaemonCommand::Authenticate { ref token } = cmd {
+            if verify_ipc_token(token, &expected_token) {
+                authenticated = true;
+                if let Ok(bytes) = encode_msg(&DaemonResponse::Ok) {
+                    if stream.write_all(&bytes).await.is_err() {
+                        break;
+                    }
+                }
+                continue;
+            }
+            if let Ok(bytes) = encode_msg(&DaemonResponse::Error("unauthorized".into())) {
+                let _ = stream.write_all(&bytes).await;
+            }
+            break;
+        }
+        if !authenticated {
+            if let Ok(bytes) = encode_msg(&DaemonResponse::Error("unauthorized".into())) {
+                let _ = stream.write_all(&bytes).await;
+            }
+            break;
+        }
         let mut st = state.lock().await;
         let resp = match cmd {
+            DaemonCommand::Authenticate { .. } => DaemonResponse::Ok,
             DaemonCommand::Status => {
                 let running = st.is_running();
                 DaemonResponse::Status {
@@ -185,12 +209,22 @@ async fn main() -> anyhow::Result<()> {
         host_bin: cli.host_bin,
         log_path: cli.log,
     }));
+    let state_dir = std::env::var_os("RC_STATE_DIR")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(|h| PathBuf::from(h).join(".remotecraft")))
+        .unwrap_or_else(|| PathBuf::from(".remotecraft"));
+    let ipc_token = Arc::new(load_or_create_ipc_token(&state_dir)?);
     let (shutdown_tx, mut shutdown_rx) = tokio::sync::watch::channel(false);
 
     #[cfg(unix)]
     let unix_listener = {
+        use std::os::unix::fs::PermissionsExt;
         let _ = std::fs::remove_file(&cli.socket);
-        UnixListener::bind(&cli.socket).ok()
+        let ul = UnixListener::bind(&cli.socket).ok();
+        if ul.is_some() {
+            let _ = std::fs::set_permissions(&cli.socket, std::fs::Permissions::from_mode(0o600));
+        }
+        ul
     };
 
     let tcp_listener = TcpListener::bind(("127.0.0.1", cli.ipc_port)).await.ok();
@@ -200,8 +234,14 @@ async fn main() -> anyhow::Result<()> {
         if let Some(ref ul) = unix_listener {
             tokio::select! {
                 _ = shutdown_rx.changed() => break,
-                Ok((s, _)) = ul.accept() => {
-                    tokio::spawn(handle_stream(s, state.clone(), shutdown_tx.clone()));
+                Ok((mut s, _)) = ul.accept() => {
+                    extern "C" { fn geteuid() -> u32; }
+                    let ok = s.peer_cred().ok().map(|c| c.uid()) == Some(unsafe { geteuid() });
+                    if ok {
+                        tokio::spawn(handle_stream(s, state.clone(), shutdown_tx.clone(), ipc_token.clone(), true));
+                    } else if let Ok(bytes) = encode_msg(&DaemonResponse::Error("unauthorized".into())) {
+                        let _ = s.write_all(&bytes).await;
+                    }
                 }
                 Ok((s, _)) = async {
                     match &tcp_listener {
@@ -209,7 +249,7 @@ async fn main() -> anyhow::Result<()> {
                         None => std::future::pending().await,
                     }
                 } => {
-                    tokio::spawn(handle_stream(s, state.clone(), shutdown_tx.clone()));
+                    tokio::spawn(handle_stream(s, state.clone(), shutdown_tx.clone(), ipc_token.clone(), false));
                 }
             }
             continue;
@@ -223,7 +263,7 @@ async fn main() -> anyhow::Result<()> {
                     None => std::future::pending().await,
                 }
             } => {
-                tokio::spawn(handle_stream(s, state.clone(), shutdown_tx.clone()));
+                tokio::spawn(handle_stream(s, state.clone(), shutdown_tx.clone(), ipc_token.clone(), false));
             }
         }
     }

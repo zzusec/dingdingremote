@@ -617,6 +617,7 @@ unsafe fn build_continuous_scroll_event(fields: &ContinuousScrollFields, flags: 
         ffi::CGEventSetDoubleValueField(event, KCG_SCROLL_WHEEL_EVENT_POINT_DELTA_AXIS2, fields.point_delta_axis2);
         ffi::CGEventSetDoubleValueField(event, KCG_SCROLL_WHEEL_EVENT_FIXED_PT_DELTA_AXIS1, fields.point_delta_axis1);
         ffi::CGEventSetDoubleValueField(event, KCG_SCROLL_WHEEL_EVENT_FIXED_PT_DELTA_AXIS2, fields.point_delta_axis2);
+        ffi::CGEventSetIntegerValueField(event, 42, 0x4444_524D);
         ffi::CGEventSetFlags(event, flags);
     }
     event
@@ -631,6 +632,7 @@ unsafe fn post_shortcut(key_code: u16, extra_flags: u64) {
     for key_down in [true, false] {
         let event = ffi::CGEventCreateKeyboardEvent(source(), key_code, key_down);
         if !event.is_null() {
+            ffi::CGEventSetIntegerValueField(event, 42, 0x4444_524D);
             ffi::CGEventSetFlags(event, flags);
             ffi::CGEventPost(ffi::KCG_HID_EVENT_TAP, event);
             ffi::CFRelease(event);
@@ -670,6 +672,7 @@ pub fn inject(ev: &InputEvent) {
                                 step.click_state,
                             );
                         }
+                        ffi::CGEventSetIntegerValueField(event, 42, 0x4444_524D);
                         ffi::CGEventSetFlags(event, flags);
                         ffi::CGEventPost(ffi::KCG_HID_EVENT_TAP, event);
                         ffi::CFRelease(event);
@@ -688,6 +691,7 @@ pub fn inject(ev: &InputEvent) {
                     0,
                 );
                 if !event.is_null() {
+                    ffi::CGEventSetIntegerValueField(event, 42, 0x4444_524D);
                     ffi::CGEventSetFlags(event, modifier_flags(&keys().lock()));
                     ffi::CGEventPost(ffi::KCG_HID_EVENT_TAP, event);
                     ffi::CFRelease(event);
@@ -699,6 +703,7 @@ pub fn inject(ev: &InputEvent) {
                 let event = ffi::CGEventCreateKeyboardEvent(source(), ev.key_code, key_down);
                 if !event.is_null() {
                     let flags = modifier_flags(&keys().lock()) | hardware_key_flags(ev.key_code);
+                    ffi::CGEventSetIntegerValueField(event, 42, 0x4444_524D);
                     ffi::CGEventSetFlags(event, flags);
                     ffi::CGEventPost(ffi::KCG_HID_EVENT_TAP, event);
                     ffi::CFRelease(event);
@@ -1028,6 +1033,8 @@ pub fn post_lock_screen_shortcut() -> bool {
         let down = ffi::CGEventCreateKeyboardEvent(source(), 0x0C, true);
         let up = ffi::CGEventCreateKeyboardEvent(source(), 0x0C, false);
         if !down.is_null() && !up.is_null() {
+            ffi::CGEventSetIntegerValueField(down, 42, 0x4444_524D);
+            ffi::CGEventSetIntegerValueField(up, 42, 0x4444_524D);
             ffi::CGEventSetFlags(down, flags);
             ffi::CGEventSetFlags(up, flags);
             ffi::CGEventPost(ffi::KCG_HID_EVENT_TAP, down);
@@ -1068,6 +1075,7 @@ pub fn nudge_wake_hid() {
                 0,
             );
             if !ev.is_null() {
+                ffi::CGEventSetIntegerValueField(ev, 42, 0x4444_524D);
                 ffi::CGEventPost(ffi::KCG_HID_EVENT_TAP, ev);
                 ffi::CFRelease(ev.cast());
             }
@@ -1088,6 +1096,7 @@ pub fn inject_lock_screen_password(password: &str, wake_prompt_first: bool) -> R
         let post_key = |vk: u16, down: bool, flags: u64| {
             let ev = ffi::CGEventCreateKeyboardEvent(source(), vk, down);
             if !ev.is_null() {
+                ffi::CGEventSetIntegerValueField(ev, 42, 0x4444_524D);
                 ffi::CGEventSetFlags(ev, flags);
                 ffi::CGEventPost(ffi::KCG_HID_EVENT_TAP, ev);
                 ffi::CFRelease(ev.cast());
@@ -1141,6 +1150,7 @@ pub fn inject_lock_screen_password(password: &str, wake_prompt_first: bool) -> R
                 for down in [true, false] {
                     let ev = ffi::CGEventCreateKeyboardEvent(source(), 0, down);
                     if !ev.is_null() {
+                        ffi::CGEventSetIntegerValueField(ev, 42, 0x4444_524D);
                         ffi::CGEventSetFlags(ev, 0);
                         ffi::CGEventKeyboardSetUnicodeString(ev, slice.len(), slice.as_ptr());
                         ffi::CGEventPost(ffi::KCG_HID_EVENT_TAP, ev);

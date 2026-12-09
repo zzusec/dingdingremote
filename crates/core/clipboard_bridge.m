@@ -32,7 +32,17 @@ int rc_clipboard_read(const char *name, int64_t *count, int *kind, unsigned char
             if ([board.types containsObject:NSPasteboardTypePNG]) {
                 *kind = 2;
                 data = [board dataForType:NSPasteboardTypePNG];
-            } else if ([board.types containsObject:NSPasteboardTypeString]) {
+            } else if ([board.types containsObject:NSPasteboardTypeTIFF]) {
+                NSData *tiff = [board dataForType:NSPasteboardTypeTIFF];
+                if (tiff && tiff.length <= 64 * 1024 * 1024) {
+                    NSBitmapImageRep *rep = [NSBitmapImageRep imageRepWithData:tiff];
+                    if (rep) {
+                        data = [rep representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
+                        if (data) *kind = 2;
+                    }
+                }
+            } else if ([board.types containsObject:NSPasteboardTypeString]
+                       && ![board.types containsObject:NSPasteboardTypeFileURL]) {
                 *kind = 1;
                 NSString *text = [board stringForType:NSPasteboardTypeString];
                 data = [text dataUsingEncoding:NSUTF8StringEncoding];
