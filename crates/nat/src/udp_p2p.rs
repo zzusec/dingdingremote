@@ -541,9 +541,11 @@ pub async fn punch_udp_p2p_with_rtt(
                         };
                         ack_pkt[42..48]
                             .copy_from_slice(&encode_ipv4_target(peer_target_that_reached_us));
-                        let _ = sock.send_to(&ack_pkt, true_send_addr).await;
-                        if src != true_send_addr {
-                            let _ = sock.send_to(&ack_pkt, src).await;
+                        for _ in 0..2 {
+                            let _ = sock.send_to(&ack_pkt, true_send_addr).await;
+                            if src != true_send_addr {
+                                let _ = sock.send_to(&ack_pkt, src).await;
+                            }
                         }
                         let addr_is_lan =
                             matches!(true_send_addr.ip(), IpAddr::V4(v4) if is_private_lan_v4(v4));
@@ -565,7 +567,10 @@ pub async fn punch_udp_p2p_with_rtt(
         }
     }
 
-    wan_ack_fallback.map(|(a, _, rtt)| (a, rtt)).or(verified_send_addr)
+    // Never return a SYN-only `verified_send_addr` without at least one authenticated `RCP2P_ACK:`:
+    // an asymmetric NAT/firewall where `peer -> us` passes a 48-byte SYN while `us -> peer` is
+    // blocked leaves the peer unpunched and would blackhole media & fast-input on cutover.
+    wan_ack_fallback.map(|(a, _, rtt)| (a, rtt))
 }
 
 #[cfg(test)]
@@ -818,6 +823,35 @@ mod tests {
         // A MUST keep `advertised_b_srflx` (NOT `nat_hairpin_src_to_a`!), and B MUST learn `nat_hairpin_src_to_b`!
         assert_eq!(res_a, Some(advertised_b_srflx));
         assert_eq!(res_b, Some(nat_hairpin_src_to_b.local_addr().unwrap()));
+    }
+
+    #[tokio::test]
+    async fn one_way_udp_syn_without_ack_is_rejected() {
+        // Simulate an asymmetric WAN NAT where B's SYN reaches A, while A -> B is dropped.
+        // A must NOT claim a 0ms punched path when B never confirmed receiving A's probes.
+        let sock_a = UdpSocket::bind("127.0.0.1:0").await.unwrap();
+        let sock_b_tx = UdpSocket::bind("127.0.0.1:0").await.unwrap();
+        let blackhole_b: SocketAddr = "127.0.0.1:9".parse().unwrap();
+        let addr_a = sock_a.local_addr().unwrap();
+        let tok_a: [u8; 16] = [0x11; 16];
+        let tok_b: [u8; 16] = [0x22; 16];
+
+        let mut syn_from_b = [0u8; PACKET_LEN];
+        syn_from_b[..10].copy_from_slice(SYN_PREFIX);
+        syn_from_b[10..26].copy_from_slice(&tok_a);
+        syn_from_b[26..42].copy_from_slice(&tok_b);
+        syn_from_b[42..48].copy_from_slice(&encode_ipv4_target(Some(addr_a)));
+        sock_b_tx.send_to(&syn_from_b, addr_a).await.unwrap();
+
+        let res = punch_udp_p2p_with_rtt(
+            &sock_a,
+            &[blackhole_b],
+            &tok_a,
+            &tok_b,
+            Duration::from_millis(160),
+        )
+        .await;
+        assert_eq!(res, None);
     }
 
     #[test]

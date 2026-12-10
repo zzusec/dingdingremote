@@ -99,11 +99,17 @@ fn bilinear_axis(src: u32, dst: u32, stride: usize) -> Vec<AxisSample> {
 }
 
 fn filter_bgra_row(src: &[u8], columns: &[AxisSample], out: &mut [[u16; 4]]) {
+    let src_len = src.len();
     for (pixel, x) in out.iter_mut().zip(columns) {
-        let left = &src[x.first..x.first + 4];
-        let right = &src[x.second..x.second + 4];
-        for c in 0..3 {
-            pixel[c] = u16::from(left[c]) * (256 - x.weight) + u16::from(right[c]) * x.weight;
+        if x.first + 4 <= src_len && x.second + 4 <= src_len {
+            let left = &src[x.first..x.first + 4];
+            let right = &src[x.second..x.second + 4];
+            let w1 = x.weight;
+            let w0 = 256 - w1;
+            pixel[0] = u16::from(left[0]) * w0 + u16::from(right[0]) * w1;
+            pixel[1] = u16::from(left[1]) * w0 + u16::from(right[1]) * w1;
+            pixel[2] = u16::from(left[2]) * w0 + u16::from(right[2]) * w1;
+            pixel[3] = 255 * 256;
         }
     }
 }
@@ -188,11 +194,11 @@ impl BgraScaler {
                 bottom_row = y.second;
             }
             let weight = u32::from(y.weight);
+            let inv_weight = 256 - weight;
             for ((pixel, top), bottom) in dst.chunks_exact_mut(4).zip(&self.top).zip(&self.bottom) {
-                for c in 0..3 {
-                    let sum = u32::from(top[c]) * (256 - weight) + u32::from(bottom[c]) * weight;
-                    pixel[c] = ((sum + 32_768) >> 16) as u8;
-                }
+                pixel[0] = (((u32::from(top[0]) * inv_weight + u32::from(bottom[0]) * weight) + 32_768) >> 16) as u8;
+                pixel[1] = (((u32::from(top[1]) * inv_weight + u32::from(bottom[1]) * weight) + 32_768) >> 16) as u8;
+                pixel[2] = (((u32::from(top[2]) * inv_weight + u32::from(bottom[2]) * weight) + 32_768) >> 16) as u8;
                 pixel[3] = 255;
             }
         }
@@ -305,10 +311,17 @@ impl StallProbe {
 }
 
 fn hash_pixels(pixels: &[u8]) -> u64 {
-    // FNV over 8-byte words; alpha is included, GDI leaves it constant.
-    pixels.chunks_exact(8).fold(0xcbf2_9ce4_8422_2325u64, |hash, word| {
-        (hash ^ u64::from_le_bytes(word.try_into().unwrap())).wrapping_mul(0x100_0000_01b3).rotate_left(5)
-    })
+    // FNV over 8-byte words; stride across large desktop buffers so stall probing never burns
+    // tens of milliseconds scanning 8-32 MB of pixels on a VM CPU while still catching UI repaints.
+    let step = if pixels.len() >= 65_536 { 8 } else { 1 };
+    pixels
+        .chunks_exact(8)
+        .step_by(step)
+        .fold(0xcbf2_9ce4_8422_2325u64, |hash, word| {
+            (hash ^ u64::from_le_bytes(word.try_into().unwrap()))
+                .wrapping_mul(0x100_0000_01b3)
+                .rotate_left(5)
+        })
 }
 
 #[cfg(target_os = "windows")]
@@ -478,8 +491,9 @@ mod imp {
         output_duplication: IDXGIOutputDuplication,
         staging_texture: ID3D11Texture2D,
         probe: StallProbe,
-        /// GDI sees the primary monitor only; other outputs cannot be cross-checked with it.
+        /// GDI sees the primary monitor only; retired once DXGI proves it delivers live changes.
         probe_gdi: Option<GdiCore>,
+        confirmed_updates: u32,
     }
 
     impl DxgiCore {
@@ -779,6 +793,7 @@ mod imp {
                         staging_texture,
                         probe: StallProbe::new(std::time::Instant::now()),
                         probe_gdi: primary.then(GdiCore::default),
+                        confirmed_updates: 0,
                     }),
                     src_width,
                     src_height,
@@ -854,6 +869,15 @@ mod imp {
                     };
                     if !nothing_new {
                         core.probe.frame_arrived();
+                        if self.frames.has_frame() {
+                            core.confirmed_updates = core.confirmed_updates.saturating_add(1);
+                            // Once DXGI has delivered >= 3 real desktop updates after the initial
+                            // frame, the display driver is proven live: retire periodic full-screen
+                            // GDI BitBlt probing so pointer-only movement never stalls capture!
+                            if core.confirmed_updates >= 3 {
+                                core.probe_gdi = None;
+                            }
+                        }
                     } else if let Some(gdi) = core.probe_gdi.as_mut().filter(|_| self.frames.has_frame()) {
                         let mut snapshot = || {
                             gdi.capture(source.0, source.1).ok()?;
