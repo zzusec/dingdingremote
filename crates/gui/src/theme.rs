@@ -656,6 +656,86 @@ pub fn capsule_input(
     )
 }
 
+/// Crisp bordered input field (`panel_bg` + `1px` border + focus halo) for inset cards and forms
+/// where an unbordered filled well would blend into `panel_subtle`.
+pub fn boxed_capsule_input(
+    ui: &mut Ui,
+    p: &Palette,
+    id_salt: &str,
+    text: &mut String,
+    hint: &str,
+    width: f32,
+    height: f32,
+    icon: InputIcon,
+    mono: bool,
+) -> Response {
+    let edit_id = ui.make_persistent_id(id_salt);
+    let has_focus = ui.ctx().memory(|m| m.has_focus(edit_id));
+
+    let (outer_rect, _) = ui.allocate_exact_size(Vec2::new(width, height), Sense::hover());
+    let hovered = ui.rect_contains_pointer(outer_rect);
+
+    let rounding = Rounding::same((height * 0.22).clamp(7.0, 9.0));
+    if has_focus {
+        ui.painter().rect_filled(
+            outer_rect.expand(2.5),
+            Rounding::same(rounding.nw + 2.5),
+            p.accent_halo,
+        );
+    }
+
+    let bg = p.panel_bg;
+    let border_stroke = if has_focus {
+        stroke_px(1.5, p.accent)
+    } else if hovered {
+        stroke_px(1.0, p.border_strong)
+    } else {
+        stroke_px(1.0, p.border)
+    };
+    ui.painter().rect(outer_rect, rounding, bg, border_stroke);
+
+    let has_icon = !matches!(icon, InputIcon::None);
+    let left_pad = if has_icon { 33.0 } else { 12.0 };
+    if has_icon {
+        let ic_col = if has_focus { p.accent } else { p.ink_tertiary };
+        draw_input_icon(
+            ui.painter(),
+            Pos2::new(outer_rect.left() + 16.5, outer_rect.center().y),
+            icon,
+            ic_col,
+        );
+    }
+
+    let font = if mono {
+        font_mono(p.sz(13.5))
+    } else {
+        font_regular(p.sz(13.5))
+    };
+    let inner_rect = Rect::from_min_max(
+        Pos2::new(outer_rect.left() + left_pad, outer_rect.top() + 2.0),
+        Pos2::new(outer_rect.right() - 10.0, outer_rect.bottom() - 2.0),
+    );
+
+    let mut child = ui.new_child(
+        UiBuilder::new()
+            .max_rect(inner_rect)
+            .layout(Layout::left_to_right(Align::Center)),
+    );
+    child.set_clip_rect(inner_rect.intersect(ui.clip_rect()));
+    child.add(
+        TextEdit::singleline(text)
+            .id(edit_id)
+            .frame(false)
+            .font(font)
+            .desired_width(inner_rect.width())
+            .hint_text(
+                RichText::new(hint)
+                    .font(font_regular(p.sz(13.0)))
+                    .color(p.ink_tertiary),
+            ),
+    )
+}
+
 /// Draw a smooth vector eye visibility icon (`open` = eye + pupil, `!open` = eye + slash).
 pub fn draw_eye_icon(painter: &Painter, center: Pos2, open: bool, color: Color32) {
     let icon = if open {
@@ -1190,7 +1270,8 @@ pub fn primary_button_sized(
         text_color,
     );
     let arrow_extra = if with_arrow { 16.0 } else { 0.0 };
-    let w = (galley.size().x + arrow_extra + 28.0 * p.scale).max(92.0).ceil();
+    let min_w = if height <= 34.5 * p.scale { 74.0 * p.scale } else { 92.0 };
+    let w = (galley.size().x + arrow_extra + 26.0 * p.scale).max(min_w).ceil();
     let (rect, _) = ui.allocate_exact_size(Vec2::new(w, height), Sense::hover());
     let sense = if enabled { Sense::click() } else { Sense::hover() };
     let mut resp = ui.interact(rect, ui.make_persistent_id(id_salt), sense);
@@ -1274,22 +1355,37 @@ pub fn compact_accent_button(ui: &mut Ui, p: &Palette, id_salt: &str, label: &st
 
 /// Secondary subtle elevated pill button.
 pub fn secondary_button(ui: &mut Ui, p: &Palette, id_salt: &str, label: &str) -> bool {
+    secondary_button_sized(ui, p, id_salt, label, (28.0 * p.scale).round())
+}
+
+/// Secondary subtle elevated button with an explicit height matching adjacent form inputs/CTAs.
+pub fn secondary_button_sized(
+    ui: &mut Ui,
+    p: &Palette,
+    id_salt: &str,
+    label: &str,
+    height: f32,
+) -> bool {
+    let font_sz = if height >= 32.0 * p.scale { 13.0 } else { 12.0 };
     let galley = ui.painter().layout_no_wrap(
         label.to_string(),
-        font_medium(p.sz(12.0)),
+        font_medium(p.sz(font_sz)),
         p.ink_primary,
     );
-    let h = (28.0 * p.scale).round();
-    let w = (galley.size().x + 18.0 * p.scale).ceil();
-    let (raw_rect, _) = ui.allocate_exact_size(Vec2::new(w, h), Sense::hover());
+    let pad_x = if height >= 32.0 * p.scale { 22.0 } else { 18.0 };
+    let w = (galley.size().x + pad_x * p.scale).ceil();
+    let (raw_rect, _) = ui.allocate_exact_size(Vec2::new(w, height), Sense::hover());
     let rect = snap_rect_to_pixels(raw_rect, ui.ctx().pixels_per_point());
     let resp = ui
         .interact(rect, ui.make_persistent_id(id_salt), Sense::click())
         .on_hover_cursor(CursorIcon::PointingHand);
 
+    let rounding = Rounding::same((height * 0.22).clamp(6.5, 9.0));
     let bg = if resp.hovered() { p.control_hover } else { p.panel_bg };
-    ui.painter().rect(rect, Rounding::same(6.5), bg, stroke_px(1.0, p.border_strong));
-    ui.painter().galley(rect.center() - galley.size() * 0.5, galley, p.ink_primary);
+    ui.painter()
+        .rect(rect, rounding, bg, stroke_px(1.0, p.border_strong));
+    ui.painter()
+        .galley(rect.center() - galley.size() * 0.5, galley, p.ink_primary);
     resp.clicked()
 }
 
