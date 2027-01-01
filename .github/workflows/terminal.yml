@@ -1,0 +1,20 @@
+name: terminal
+on:
+  push:
+    branches: [mac-terminal-test]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: bash test.sh > result.txt 2>&1 || true
+      - run: cat result.txt
+      - if: always()
+        run: |
+          git checkout -q -b mac-terminal-results
+          git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m results
+          git push -q origin HEAD:mac-terminal-results-$GITHUB_RUN_NUMBER
