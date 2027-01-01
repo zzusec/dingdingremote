@@ -1,0 +1,124 @@
+[?25l[HLast login: Fri Jan  1 11:42:01 on ttys001[K
+cd /Users/runner/work/dingdingremote/dingdingremote; PS1='\$ '; clear; echo second[K
+[K
+The default interactive shell is now zsh.[K
+To update your account to use zsh, please run `chsh -s /bin/zsh`.[K
+For more details, please visit https://support.apple.com/kb/HT208050.[K
+sjc22-bt146-4dff14ac-56e8-4f62-b24c-55d83e94de7d-46D82ABE62B3:~ runner$ cd /Users/runner/work/dingdingremote/dingdingrem
+ote; PS1='\$ '; clear; echo second[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+second[K
+$ [K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+$ [K
+[K[29;3H[?25h[?25l[29;1H$ echo tab[K[29;11H[?25h[?25l[H$ [K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+$ echo tab[K
+tab[K
+$ ls /usr/[K
+[K
+[K[29;1H[?25h[?25l[H[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+$ echo tab[K
+tab[K
+$ ls /usr/[K
+bin             libexec         sbin            standalone      X11R6[K
+lib             local           share           X11[K
+$ [K
+[K[29;3H[?25h

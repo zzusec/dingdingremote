@@ -1,0 +1,86 @@
+26.7.3
+w1=35 w2=38 pid=1254 size=120 30
+"LSDisplayName"="Finder"
+== full
+found in 53.495ms
+text 866 lines 108 cursor 865 last "2\nr83\nr84\nr85\nr86\nr87\nr88\nr89\nr90\nr91\nr92\nr93\nr94\nr95\nr96\nr97\nr98\nr99\n"
+line of the cursor 106
+reads 1 slowest 186.292µs bytes 1321
+== top
+found in 12.598917ms
+text 527 lines 60 cursor 499 last "thon3 pos.py top\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nx\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+line of the cursor 31
+reads 1 slowest 195.792µs bytes 789
+== alt
+found in 11.071042ms
+text 535 lines 60 cursor 502 last "s.py alt\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntop\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nbottom\n"
+line of the cursor 32
+reads 1 slowest 209.959µs bytes 797
+== altshort
+found in 19.323541ms
+text 449 lines 60 cursor 418 last " altshort\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntop\n\n\n\n\n\n\n\n\nlast\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+line of the cursor 32
+reads 1 slowest 222.625µs bytes 711
+== altlow
+found in 12.785542ms
+text 541 lines 60 cursor 540 last "y altlow\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntop\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nbottom\n"
+line of the cursor 58
+reads 1 slowest 497µs bytes 804
+== first
+found in 10.204792ms
+text 534 lines 60 cursor 504 last " pos.py first\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nonly\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+line of the cursor 29
+reads 1 slowest 319.958µs bytes 791
+== tabs
+main 0 raise 0
+main after 11 ms: 1
+"LSDisplayName"="Finder"
+window 50 main 1
+window 47 main 0
+window 46 main 0
+window 45 main 0
+window 44 main 0
+window 43 main 0
+window 42 main 0
+window 35 main 0
+window 32 main 0
+-- selected of tab
+window 50 main 1
+window 47 main 0
+window 46 main 0
+window 45 main 0
+window 44 main 0
+window 43 main 0
+window 42 main 0
+window 35 main 0
+window 32 main 0
+"LSDisplayName"="Finder"
+-- index of window
+window 38 main 1
+window 47 main 0
+window 46 main 0
+window 45 main 0
+window 44 main 0
+window 43 main 0
+window 42 main 0
+window 35 main 0
+window 32 main 0
+"LSDisplayName"="Finder"
+-- frontmost of window
+window 38 main 1
+window 47 main 0
+window 46 main 0
+window 45 main 0
+window 44 main 0
+window 43 main 0
+window 42 main 0
+window 35 main 0
+window 32 main 0
+"LSDisplayName"="Finder"
+found in 40.055708ms
+text 522 lines 60 cursor 521 last " second\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nsecond\n$ \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n$ \n"
+line of the cursor 58
+"echo%09tab%0d" Ok(()) pressed 446.155792ms first change Some(455.088625ms)
+"ls /us%09%0d" Ok(()) pressed 31.058333ms first change Some(32.148042ms)
+reads 13 slowest 8.817708ms bytes 1360
+"LSDisplayName"="Finder"
