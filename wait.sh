@@ -14,17 +14,33 @@ while [ $((SECONDS - start)) -lt 3900 ]; do
     if [ -f shared/done.txt ]; then shot end; break; fi
     if [ "$(docker inspect -f '{{.State.Running}}' windows)" != true ]; then echo "the virtual machine stopped"; break; fi
     shot screen
-    now="$(docker logs --tail 1 windows 2>&1 | tr -d '\r' | tail -c 160) | $(tail -n 1 shared/result.txt 2>/dev/null)"
+    minute=$(((SECONDS - start) / 60))
+    if [ -f shared/result.txt ] && [ $((minute % 2)) = 0 ]; then cp results/screen.jpg "results/at-$minute-min.jpg" 2>/dev/null; fi
+    now="$(docker logs --tail 1 windows 2>&1 | tr -d '\r' | tail -c 160) | $(tail -n 1 shared/result.txt 2>/dev/null) | $(tail -n 1 shared/steps.txt 2>/dev/null | tr -d '\r')"
     if [ "$now" != "$last" ]; then
         echo "$(((SECONDS - start) / 60)) min: $now" | tee -a results/progress.log
         last="$now"
         changed=$SECONDS
-    elif [ -f shared/result.txt ] && [ $((SECONDS - changed)) -gt 900 ]; then
-        echo "no progress for 15 minutes" | tee -a results/progress.log
+    elif [ -f shared/result.txt ] && [ $((SECONDS - changed)) -gt 600 ]; then
+        echo "no progress for 10 minutes" | tee -a results/progress.log
         break
     fi
     sleep 30
 done
 docker logs windows 2>&1 | tr -d '\r' | tail -n 60 >results/machine.log
 echo "took $(((SECONDS - start) / 60)) min"
-[ -f shared/done.txt ]
+if [ ! -f shared/done.txt ]; then
+    # What the test wrote on the disk of the virtual machine.
+    docker stop -t 20 windows >/dev/null
+    disk="$(sudo find storage -name 'data.*' -size +1G | head -n 1)"
+    loop="$(sudo losetup -rPf --show "$disk")"
+    mkdir -p disk results/oem
+    for part in "$loop"p*; do
+        sudo mount -t ntfs3 -o ro,force "$part" disk 2>/dev/null || sudo mount -t ntfs-3g -o ro "$part" disk 2>/dev/null || continue
+        sudo find disk/OEM -maxdepth 1 \( -name '*.txt' -o -name '*.log' \) -exec cp {} results/oem/ \; 2>/dev/null
+        sudo umount disk
+    done
+    sudo chown -R "$(id -u)" results
+    ls -l results/oem
+    exit 1
+fi

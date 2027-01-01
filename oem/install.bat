@@ -10,5 +10,5 @@ start /wait wusa.exe C:\OEM\runtime.msu /quiet /norestart
 rem The redirection goes first: "0>>" at the end would redirect handle 0.
 >>\\host.lan\Data\result.txt echo runtime update: %errorlevel%
 rem Not RunOnce: this first logon may already take that entry, and the restart would end the test.
-reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" /v DDRemoteTest /t REG_SZ /d "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\OEM\test.ps1" /f
+reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" /v DDRemoteTest /t REG_SZ /d "cmd.exe /c C:\OEM\run.bat" /f
 shutdown /r /t 5
