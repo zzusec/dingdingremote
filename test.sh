@@ -1,4 +1,5 @@
 sw_vers -productVersion
+gunzip -kf bridge.a.gz && echo "extern void bridge_main(void); int main(void){bridge_main();}" > main.c && clang -o bridge main.c bridge.a -framework ApplicationServices -framework CoreFoundation || exit 1
 clang -o post post.c -framework ApplicationServices || exit 1
 clang -o post3 post3.c -framework ApplicationServices || exit 1
 swiftc -o tail tail.swift 2>&1 | grep error:
@@ -13,26 +14,25 @@ do script \"cd $D; $PY raw.py $1\"
 delay 2
 return id of front window
 end tell"; }
-W1=$(open_raw one.log); W2=$(open_raw two.log); P=$(pgrep -x Terminal); echo "w1=$W1 w2=$W2 pid=$P"; ./post $P trusted
-osa 'tell application "Terminal" to get {id, name} of windows'
-mark() { echo "-- $1" | tee -a one.log >> two.log; echo "-- $1"; }
 front() { lsappinfo info -only name "$(lsappinfo front)"; }
-T="tell application \"Terminal\" to do script"; AT="in tab 1 of window id $W1"
-./term raise $P $W1
-k() { echo "  $*" >> one.log; "$@"; sleep 0.25; }
-mark "sequences in one event"
-k ./post3 $P "%1b[H"; k ./post3 $P "%1b[5~"; k ./post3 $P "%1bOA"; k ./post3 $P "a%0ab"; k ./post3 $P "a%0db"; k ./post3 $P "%1b[200~x%0dy%1b[201~"; k ./post3 $P "%03"; k ./post3 $P "%0a"; k ./post3 $P "%09"
-mark "keys"
-k ./post $P key 115 0x20000; k ./post $P key 119 0x20000; k ./post $P key 116 0x20000; k ./post $P key 121 0x20000; k ./post $P key 38 0x40000; k ./post $P key 115 0x820000
-for x in "0 a" "11 b" "2 d" "14 e" "3 f" "5 g" "4 h" "34 i" "40 k" "37 l" "46 m" "45 n" "31 o" "35 p" "12 q" "15 r" "1 s" "17 t" "32 u" "9 v" "13 w" "7 x" "16 y" "6 z" "33 [" "42 back" "30 ]" "22 6" "27 -" "49 space"; do set -- $x; echo "  ctrl $2" >> one.log; ./post $P key $1 0x40000; sleep 0.15; done
-mark "pinyin on and Terminal active"
-osa 'tell application "Terminal" to activate'; sleep 1; ./term raise $P $W1; ./term source com.apple.inputmethod.SCIM.ITABC; sleep 1
-k ./post $P text "a"; k ./post $P text "b"; k ./post $P text "ls"; k ./post $P text "中"; k ./post $P key 36; k ./post3 $P "%1b[A"; k ./post3 $P "z"
-screencapture -x pinyin.png; ./term source com.apple.keylayout.ABC; sleep 0.5
-mark "fast, one process per key without waiting"; for c in a b c d e f g h i j k l m n o p; do ./post3 $P $c; done; sleep 1
-echo "== one"; cat one.log
-echo "== a second tab"; osa "tell application \"Terminal\" to set index of window id $W2 to 1"; osa 'tell application "System Events" to get name of first process' | head -c 100; ./post $P key 17 0x100000; sleep 2
-osa 'tell application "Terminal" to get {id, name, count of tabs} of windows'; ./term list $P; ./term raise $P $W2; sleep 0.5; ./term list $P
-osa "tell application \"Terminal\" to get {tty, selected} of tabs of window id $W2"; osa "tell application \"Terminal\" to set selected of tab 1 of window id $W2 to true"; sleep 1; ./term list $P
-osa "tell application \"Terminal\" to do script \"cd $D; seq 100000\""; sleep 6; echo "== long history"; ./tail $P
-touch q/stop
+open_sh() { osa "tell application \"Terminal\"
+do script \"cd $D; PS1='\\\\$ '; clear; $1\"
+delay 2
+return id of front window
+end tell"; }
+geo() { osa "tell application \"Terminal\" to return \"\" & (number of columns of tab 1 of window id $1) & \" \" & (number of rows of tab 1 of window id $1)"; }
+seen() { osa "tell application \"Terminal\" to get contents of selected tab of window id $1" > "$2.terminal"; }
+P=$(pgrep -x Terminal)
+W1=$(open_sh "echo first"); W2=$(open_sh "echo second"); G=$(geo $W1); echo "w1=$W1 w2=$W2 pid=$P size=$G"
+open -a Finder; sleep 1; front
+echo "== shell, in the background"; ./bridge $P $W1 120 30 $G sh.out 500 "echo hello %e4%b8%ad%e6%96%87 %f0%9f%98%80" "%0d" "echo abX" "%7f" "%0d" "sleep 20%0d" "%03" "%1b[A%1b[A%0d" "seq 120%0d" "printf 'a\tb\n'%0d" "echo one two" "%1b[D%1b[D" "ZZ" "%0d"; seen $W1 sh; front
+echo "== vim"; ./bridge $P $W2 120 30 $G vim.out 700 "vim -u NONE -N t.txt%0d" "ihello %e4%bd%a0%e5%a5%bd%0dline two" "%1b" "yy5p" "gg" "A end%1b" ":set nu%0d"; seen $W2 vim
+./bridge $P $W2 120 30 $G vimq.out 700 ":wq%0d" "cat t.txt%0d"; seen $W2 vimq; cat t.txt
+echo "== pinyin on"; ./term source com.apple.inputmethod.SCIM.ITABC; ./bridge $P $W1 120 30 $G py.out 500 "ls -d /usr%0d" "echo %e4%b8%ad%0d" "%03"; seen $W1 py; ./term source com.apple.keylayout.ABC
+echo "== smaller and larger screens"; ./bridge $P $W1 60 20 $G small.out 300; ./bridge $P $W1 150 45 $G large.out 300; seen $W1 large
+echo "== long history"; W3=$(open_sh "seq 60000"); sleep 3; ./bridge $P $W3 120 30 $G long.out 600 "echo end%0d" "seq 300%0d"; seen $W3 long
+echo "== minimised"; osa "tell application \"Terminal\" to set miniaturized of window id $W1 to true"; sleep 1; ./bridge $P $W1 120 30 $G mini.out 1000 "echo mini%0d"; seen $W1 mini
+echo "== tabs"; ./term raise $P $W2; osa 'tell application "Terminal" to activate'; sleep 1; ./post $P key 17 0x100000; sleep 2
+osa 'tell application "Terminal" to get {id, name, count of tabs} of windows'; osa 'tell application "Terminal" to get {tty, selected} of tabs of windows'; ./term list $P
+I=$(osa 'tell application "Terminal" to get id of windows' | tr -d ' ' | tr ',' '\n'); for w in $I; do echo "window $w"; ./bridge $P $w 120 30 $G tab$w.out 400 "echo in $w%0d" | head -3; done; osa 'tell application "Terminal" to get {id, selected of tabs} of windows'
+screencapture -x screen.png; touch q/stop
