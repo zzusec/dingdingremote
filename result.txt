@@ -1,2 +1,3 @@
-Windows is installed
-runtime update: 0
+﻿Microsoft Windows 7 Enterprise  Service Pack 1 6.1.7601 64-bit
+ok    C runtime update
+FAIL  internet is blocked  

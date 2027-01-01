@@ -1,6 +1,6 @@
 ❯ Starting Windows for Docker v6.06...
 ❯ For support visit https://github.com/dockur/windows
-❯ CPU: AMD EPYC 7763 | RAM: 15/16 GB | DISK: 104 GB (ext4) | KERNEL: 7.0.0-1024-azure
+❯ CPU: Intel Xeon 6973P C | RAM: 15/16 GB | DISK: 104 GB (ext4) | KERNEL: 7.0.0-1024-azure
 
 [1;34m❯ [1;36mDownloading Windows 7 Enterprise from files.dog...[0m
 [1;31m❯ ERROR: Failed to download https://files.dog/MSDN/Windows%207/en_windows_7_enterprise_with_sp1_x64_dvd_u_677651.iso : The response status is not successful. status=403.[0m
@@ -18,8 +18,8 @@
 [1;34m❯ [1;36mWriting overlay image...[0m
 [1;34m❯ [1;36mCreating a 40 GB growable disk image in raw format...[0m
 
-❯ Host: 172.17.0.2/16 (0c2a86bad3a4)  |  DNS: 168.63.129.16
-❯ Guest: 172.30.0.2 (Windows)  |  Mode: NAT  |  MAC: 02:BC:90:A6:07:6F
+❯ Host: 172.17.0.2/16 (eab446c99fe2)  |  DNS: 168.63.129.16
+❯ Guest: 172.30.0.2 (Windows)  |  Mode: NAT  |  MAC: 02:4F:F0:45:52:54
 
 [1;34m❯ [1;36mBooting Windows (legacy) using QEMU v11.1.1...[0m
 
