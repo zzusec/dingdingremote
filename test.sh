@@ -1,5 +1,5 @@
 sw_vers -productVersion
-gunzip -kf bridge.a.gz && echo "extern void bridge_main(void); int main(void){bridge_main();}" > main.c && clang -o bridge main.c bridge.a -framework ApplicationServices -framework CoreFoundation || exit 1
+gunzip -kf session.a.gz && echo "extern void session_main(void); int main(void){session_main();}" > main.c && clang -o session main.c session.a -Wl,-undefined,dynamic_lookup $(for f in ApplicationServices CoreFoundation CoreServices AppKit Foundation Security; do echo -framework $f; done) -lobjc -liconv 2>&1 | grep -v warning | head -20; [ -x session ] || exit 1
 clang -o post post.c -framework ApplicationServices || exit 1
 clang -o post3 post3.c -framework ApplicationServices || exit 1
 swiftc -o tail tail.swift 2>&1 | grep error:
@@ -22,29 +22,15 @@ return id of front window
 end tell"; }
 geo() { osa "tell application \"Terminal\" to return \"\" & (number of columns of tab 1 of window id $1) & \" \" & (number of rows of tab 1 of window id $1)"; }
 seen() { osa "tell application \"Terminal\" to get contents of selected tab of window id $1" > "$2.terminal"; }
-P=$(pgrep -x Terminal)
-W1=$(open_sh "echo first"); W2=$(open_sh "echo second"); G=$(geo $W1); echo "w1=$W1 w2=$W2 pid=$P size=$G"
+P=$(pgrep -x Terminal); cp raw.py keys.py
+cat >> server.log </dev/null
+run() { local f="q/r$RANDOM"; { printf '%q ' "$@"; echo; } > "$f.new"; mv "$f.new" "$f.cmd"; for i in $(seq 300); do [ -f "$f.out" ] && { cat "$f.out"; return; }; sleep 0.1; done; echo TIMEOUT; }
+W1=$(open_sh "echo first"); W2=$(open_sh "echo second"); echo "w1=$W1 w2=$W2 pid=$P"
 open -a Finder; sleep 1; front
-cat > pos.py <<'X'
-import sys,time
-n=sys.argv[1]
-w=sys.stdout.write
-if n=="full": w("\n".join("r%d"%i for i in range(100)))
-if n=="top": w("\033[2J\033[3;1Hx")
-if n=="alt": w("\033[?1049h\033[2J\033[1;1Htop\033[30;1Hbottom\033[3;4H")
-if n=="altshort": w("\033[?1049h\033[2J\033[1;1Htop\033[10;1Hlast\033[3;4H")
-if n=="altlow": w("\033[?1049h\033[2J\033[1;1Htop\033[30;1Hbottom")
-if n=="first": w("\033[3J\033[2J\033[Honly")
-sys.stdout.flush(); time.sleep(60)
-X
-for n in full top alt altshort altlow first; do W=$(osa "tell application \"Terminal\"
-do script \"cd $D; $PY pos.py $n\"
-delay 1
-return id of front window
-end tell"); echo "== $n"; ./bridge $P $W 120 30 $G pos$n.out 100; seen $W pos$n; done
-echo "== tabs"; osa 'tell application "Terminal" to activate'; ./term raise $P $W2; sleep 0.5; ./post $P key 17 0x100000; sleep 2; open -a Finder; sleep 1; front; ./term list $P
-echo "-- selected of tab"; osa "tell application \"Terminal\" to set selected of tab 1 of window id $W2 to true"; sleep 0.5; ./term list $P; front
-echo "-- index of window"; osa "tell application \"Terminal\" to set index of window id $W2 to 1"; sleep 0.5; ./term list $P; front
-echo "-- frontmost of window"; osa "tell application \"Terminal\" to set frontmost of window id $W2 to true"; sleep 0.5; ./term list $P; front
-./bridge $P $W2 120 30 $G tab.out 500 "echo%09tab%0d" "ls /us%09%0d"; seen $W2 tab; front
+echo "== shell"; run ./session $W1 120 30 sh.out 400 "echo hello %e4%b8%ad%e6%96%87 %f0%9f%98%80%0d" "printf 'a%5ctb%5cn'%0d" "sleep 20%0d" "%03" "ls /us%09%0d" "seq 120%0d" "echo one two%1b[D%1b[DZZ%0d" "@size 100 40" "echo wide%0d" "@size 120 30" "clear%0d"  "echo cleared%0d"; seen $W1 sh; front
+echo "== vim"; run ./session $W2 120 30 vim.out 500 "vim -u NONE -N t.txt%0d" "ihello %e4%bd%a0%e5%a5%bd%0dline two%1b" "yy40p" "gg" "A end%1b" "%06" ":set nu%0d"; seen $W2 vim
+run ./session $W2 120 30 vimq.out 500 ":wq%0d" "head -3 t.txt%0d"; seen $W2 vimq; head -2 t.txt
+echo "== keys"; W4=$(open_sh "$PY keys.py keys.log"); run ./session $W4 120 30 keys.out 250 "%1b[H" "%1b[F" "%1b[5~" "%1b[6~" "%1b[3~" "%1b[Z" "%01%05%1a%1c" "%1f" "%00" "%7f" "%09" "%1b" "%1bb" "a%0ab" "%1b[1;5C" "%1bOP" "%1b[15~" | grep -v '^Ok'; cat keys.log
+echo "== hidden tab, switched away, closed"; osa 'tell application "Terminal" to activate'; osa "tell application \"Terminal\" to set index of window id $W2 to 1"; sleep 0.5; ./post $P key 17 0x100000; sleep 2; W3=$(osa 'tell application "Terminal" to return id of front window'); open -a Finder; sleep 1
+run ./session $W2 120 30 tab.out 700 "echo tab%0d" "@sh osascript -e 'tell application \"Terminal\" to set index of window id $W3 to 1'" "echo again%0d" "exec true%0d" "@sh osascript -e 'tell application \"Terminal\" to close window id $W2'" "@sh sleep 4" "x"; front
 touch q/stop
