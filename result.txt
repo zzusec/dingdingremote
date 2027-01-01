@@ -1,0 +1,94 @@
+26.7.3
+w1=37 w2=39 pid=1252 size=120 30
+"LSDisplayName"="Finder"
+== shell, in the background
+found in 41.533875ms
+"echo hello %e4%b8%ad%e6%96%87 %f0%9f%98%80" Ok(()) pressed 60.200375ms first change Some(137.334208ms)
+"%0d" Ok(()) pressed 7.605709ms first change Some(29.845ms)
+"echo abX" Ok(()) pressed 10.835542ms first change Some(12.115292ms)
+"%7f" Ok(()) pressed 9.073458ms first change Some(9.426333ms)
+"%0d" Ok(()) pressed 4.037666ms first change Some(4.62375ms)
+"sleep 20%0d" Ok(()) pressed 19.782083ms first change Some(20.388375ms)
+"%03" Ok(()) pressed 9.189667ms first change Some(10.293375ms)
+"%1b[A%1b[A%0d" Ok(()) pressed 11.121416ms first change Some(11.752333ms)
+"seq 120%0d" Ok(()) pressed 8.401666ms first change Some(9.150833ms)
+"printf 'a\\tb\\n'%0d" Ok(()) pressed 17.790916ms first change Some(18.45375ms)
+"echo one two" Ok(()) pressed 5.820375ms first change Some(6.364208ms)
+"%1b[D%1b[D" Ok(()) pressed 32.507ms first change Some(33.290084ms)
+"ZZ" Ok(()) pressed 2.434875ms first change Some(2.811875ms)
+"%0d" Ok(()) pressed 9.912958ms first change Some(11.5625ms)
+reads 191 slowest 77.042209ms bytes 2976
+"LSDisplayName"="Finder"
+== vim
+found in 11.713875ms
+"vim -u NONE -N t.txt%0d" Ok(()) pressed 68.155708ms first change Some(68.953958ms)
+"ihello %e4%bd%a0%e5%a5%bd%0dline two" Ok(()) pressed 64.894833ms first change Some(65.651375ms)
+"%1b" Ok(()) pressed 9.811417ms first change Some(61.251083ms)
+"yy5p" Ok(()) pressed 5.2255ms first change Some(9.322834ms)
+"gg" Ok(()) pressed 3.039792ms first change Some(4.144459ms)
+"A end%1b" Ok(()) pressed 17.1815ms first change Some(17.641542ms)
+":set nu%0d" Ok(()) pressed 19.287459ms first change Some(23.074542ms)
+reads 136 slowest 4.002833ms bytes 9270
+found in 13.429ms
+":wq%0d" Ok(()) pressed 43.2515ms first change Some(43.666833ms)
+"cat t.txt%0d" Ok(()) pressed 13.274917ms first change Some(13.884084ms)
+reads 41 slowest 5.817792ms bytes 4153
+hello 你好 end
+line two
+line two
+line two
+line two
+line two
+line two
+== pinyin on
+com.apple.inputmethod.SCIM.ITABC enable 0 select -50
+current com.apple.keylayout.US
+found in 10.441083ms
+"ls -d /usr%0d" Ok(()) pressed 47.88675ms first change Some(62.913125ms)
+"echo %e4%b8%ad%0d" Ok(()) pressed 8.628458ms first change Some(9.360125ms)
+"%03" Ok(()) pressed 5.224583ms first change Some(5.658666ms)
+reads 43 slowest 1.191916ms bytes 2668
+com.apple.keylayout.ABC enable 0 select 0
+current com.apple.keylayout.ABC
+== smaller and larger screens
+found in 21.793458ms
+reads 1 slowest 230.041µs bytes 1744
+found in 22.570834ms
+reads 1 slowest 292.875µs bytes 1819
+== long history
+found in 19.580042ms
+"echo end%0d" Ok(()) pressed 46.027292ms first change Some(48.973125ms)
+"seq 300%0d" Ok(()) pressed 16.419666ms first change Some(17.760125ms)
+reads 33 slowest 9.788833ms bytes 13625
+== minimised
+found in 12.142542ms
+"echo mini%0d" Ok(()) pressed 622.8085ms first change Some(627.519ms)
+reads 11 slowest 4.627625ms bytes 2070
+== tabs
+main 0 raise 0
+main after 1 ms: 1
+46, 37, 44, 34, 39, dingdingremote — -bash — 120×30, dingdingremote — -bash — 120×30, dingdingremote — -bash — 120×30, runner — server.command — osascript ◂ server.command — 120×30, dingdingremote — -bash — 120×27, 5
+/dev/ttys004, /dev/ttys001, /dev/ttys003, /dev/ttys000, /dev/ttys002, true, true, true, true, true
+window 46 main 1
+window 37 main 0
+window 44 main 0
+window 34 main 0
+window 46
+found in 14.424875ms
+"echo in 46%0d" Ok(()) pressed 41.613334ms first change Some(42.048ms)
+reads 11 slowest 2.442167ms bytes 727
+window 37
+found in 12.283ms
+"echo in 37%0d" Ok(()) pressed 107.218125ms first change Some(107.981042ms)
+reads 11 slowest 760.792µs bytes 2148
+window 44
+found in 13.316209ms
+"echo in 44%0d" Ok(()) pressed 81.101708ms first change Some(108.744625ms)
+reads 10 slowest 4.318542ms bytes 9894
+window 34
+found in 9.207042ms
+"echo in 34%0d" Ok(()) pressed 69.305458ms first change Some(69.738125ms)
+reads 12 slowest 404.291µs bytes 587
+window 39
+not found
+34, 44, 37, 46, 39, true, true, true, true, true

@@ -1,0 +1,120 @@
+[?25l[HLast login: Fri Jan  1 11:39:38 on ttys001[K
+cd /Users/runner/work/dingdingremote/dingdingremote; PS1='\$ '; clear; echo second[K
+[K
+The default interactive shell is now zsh.[K
+To update your account to use zsh, please run `chsh -s /bin/zsh`.[K
+For more details, please visit https://support.apple.com/kb/HT208050.[K
+sjc22-be112-4d60b33f-8c43-417a-9f60-6e599c2f1a2a-26046B72BAF8:~ runner$ cd /Users/runner/work/dingdingremote/dingdingrem
+ote; PS1='\$ '; clear; echo second[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+second[K
+$ vim -u NONE -N t.txt[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+  1 hello 你好 end[K
+  2 line two[K
+  3 line two[K
+  4 line two[K
+  5 line two[K
+  6 line two[K
+  7 line two[K
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+:set nu                                                                                                        [K[1;18H[?25h[?25l[Hsecond[K
+$ vim -u NONE -N t.txt[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[2;1H[?25h[?25l[2;1H$ [K[2;3H[?25h[?25l[2;1H$ cat t.txt[K[2;12H[?25h[?25l[3;1Hhello 你好 end[K[4;1Hline two[K[5;1Hline two[K[6;1Hline two[K[7;1Hline two[K[8;1Hline two[K[9;1Hline two[K[10;1H$ [K[10;3H[?25h

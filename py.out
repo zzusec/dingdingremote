@@ -1,0 +1,258 @@
+[?25l[HLast login: Fri Jan  1 11:39:36 on ttys000[K
+cd /Users/runner/work/dingdingremote/dingdingremote; PS1='\$ '; clear; echo first[K
+[K
+The default interactive shell is now zsh.[K
+To update your account to use zsh, please run `chsh -s /bin/zsh`.[K
+For more details, please visit https://support.apple.com/kb/HT208050.[K
+sjc22-be112-4d60b33f-8c43-417a-9f60-6e599c2f1a2a-26046B72BAF8:~ runner$ cd /Users/runner/work/dingdingremote/dingdingrem
+ote; PS1='\$ '; clear; echo first[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+first[K
+$ echo hello 中文 😀[K
+hello 中文 😀[K
+$ echo ab[K
+ab[K
+$ sleep 20[K
+^C[K
+$ echo ab[K
+ab[K
+$ seq 120[K
+1[K
+2[K
+3[K
+4[K
+5[K
+6[K
+7[K
+8[K
+9[K
+10[K
+11[K
+12[K
+13[K
+14[K
+15[K
+16[K
+17[K
+18[K
+19[K
+20[K
+21[K
+22[K
+23[K
+24[K
+25[K
+26[K
+27[K
+28[K
+29[K
+30[K
+31[K
+32[K
+33[K
+34[K
+35[K
+36[K
+37[K
+38[K
+39[K
+40[K
+41[K
+42[K
+43[K
+44[K
+45[K
+46[K
+47[K
+48[K
+49[K
+50[K
+51[K
+52[K
+53[K
+54[K
+55[K
+56[K
+57[K
+58[K
+59[K
+60[K
+61[K
+62[K
+63[K
+64[K
+65[K
+66[K
+67[K
+68[K
+69[K
+70[K
+71[K
+72[K
+73[K
+74[K
+75[K
+76[K
+77[K
+78[K
+79[K
+80[K
+81[K
+82[K
+83[K
+84[K
+85[K
+86[K
+87[K
+88[K
+89[K
+90[K
+91[K
+92[K
+93[K
+94[K
+95[K
+96[K
+97[K
+98[K
+99[K
+100[K
+101[K
+102[K
+103[K
+104[K
+105[K
+106[K
+107[K
+108[K
+109[K
+110[K
+111[K
+112[K
+113[K
+114[K
+115[K
+116[K
+117[K
+118[K
+119[K
+120[K
+$ printf 'a\tb\n'[K
+ab[K
+$ echo one tZZwo[K
+one tZZwo[K
+$ [K
+[K[29;3H[?25h[?25l[H97[K
+98[K
+99[K
+100[K
+101[K
+102[K
+103[K
+104[K
+105[K
+106[K
+107[K
+108[K
+109[K
+110[K
+111[K
+112[K
+113[K
+114[K
+115[K
+116[K
+117[K
+118[K
+119[K
+120[K
+$ printf 'a\tb\n'[K
+ab[K
+$ echo one tZZwo[K
+one tZZwo[K
+$ ls -d /usr[K
+/usr[K
+$ [K
+[K[29;3H[?25h[?25l[29;1H$ echo 中[K[29;10H[?25h[?25l[H99[K
+100[K
+101[K
+102[K
+103[K
+104[K
+105[K
+106[K
+107[K
+108[K
+109[K
+110[K
+111[K
+112[K
+113[K
+114[K
+115[K
+116[K
+117[K
+118[K
+119[K
+120[K
+$ printf 'a\tb\n'[K
+ab[K
+$ echo one tZZwo[K
+one tZZwo[K
+$ ls -d /usr[K
+/usr[K
+$ echo 中[K
+中[K
+$ [K
+[K[29;3H[?25h[?25l[H101[K
+102[K
+103[K
+104[K
+105[K
+106[K
+107[K
+108[K
+109[K
+110[K
+111[K
+112[K
+113[K
+114[K
+115[K
+116[K
+117[K
+118[K
+119[K
+120[K
+$ printf 'a\tb\n'[K
+ab[K
+$ echo one tZZwo[K
+one tZZwo[K
+$ ls -d /usr[K
+/usr[K
+$ echo 中[K
+中[K
+$ [K
+$ [K
+[K[29;3H[?25h
