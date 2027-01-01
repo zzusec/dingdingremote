@@ -2,8 +2,9 @@
 
 ```
 Windows is installed
+runtime update: 0
 ```
 
 ![screen.jpg](screen.jpg)
 
-https://github.com/zzusec/dingdingremote/actions/runs/53128058381
+https://github.com/zzusec/dingdingremote/actions/runs/53135711792
