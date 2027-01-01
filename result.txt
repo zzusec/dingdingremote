@@ -1,0 +1,140 @@
+26.7.3
+w1=36 w2=39 pid=1269
+"LSDisplayName"="Finder"
+== shell
+termapp:39:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | -bash
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+"" first output Some(321.740625ms) bytes 774
+Ok(())
+"echo hello %e4%b8%ad%e6%96%87 %f0%9f%98%80%0d" first output Some(186.594375ms) bytes 246
+Ok(())
+"printf 'a%5ctb%5cn'%0d" first output Some(35.482875ms) bytes 73
+Ok(())
+"sleep 20%0d" first output Some(45.722583ms) bytes 37
+Ok(())
+"%03" first output Some(38.699ms) bytes 40
+Ok(())
+"ls /us%09%0d" first output Some(37.74025ms) bytes 189
+Ok(())
+"seq 120%0d" first output Some(53.680333ms) bytes 1157
+Ok(())
+"echo one two%1b[D%1b[DZZ%0d" first output Some(81.695458ms) bytes 286
+"@size 100 40" first output Some(10.517333ms) bytes 322
+Ok(())
+"echo wide%0d" first output Some(52.201459ms) bytes 347
+"@size 120 30" first output Some(88.790583ms) bytes 283
+Ok(())
+"clear%0d" first output Some(47.137916ms) bytes 311
+Ok(())
+"echo cleared%0d" first output Some(53.277417ms) bytes 68
+"LSDisplayName"="Finder"
+== vim
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:39:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+"" first output Some(304.531916ms) bytes 777
+Ok(())
+"vim -u NONE -N t.txt%0d" first output Some(58.68225ms) bytes 3647
+Ok(())
+"ihello %e4%bd%a0%e5%a5%bd%0dline two%1b" first output Some(111.620291ms) bytes 177
+Ok(())
+"yy40p" first output Some(43.481417ms) bytes 616
+Ok(())
+"gg" first output Some(50.422834ms) bytes 139
+Ok(())
+"A end%1b" first output Some(38.899542ms) bytes 207
+Ok(())
+"%06" first output Some(52.132917ms) bytes 1823
+Ok(())
+":set nu%0d" first output Some(50.991667ms) bytes 356
+termapp:39:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+"" first output Some(370.61425ms) bytes 2772
+Ok(())
+":wq%0d" first output Some(44.999333ms) bytes 339
+Ok(())
+"head -3 t.txt%0d" first output Some(26.666375ms) bytes 130
+hello 你好 end
+line two
+== keys
+termapp:43:1:/dev/ttys003 | Terminal.app · Terminal (ttys003) | Python
+termapp:39:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | -bash
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+"" first output Some(319.426041ms) bytes 730
+"%1b[H" first output Some(54.213917ms) bytes 40
+"%1b[F" first output Some(47.409666ms) bytes 40
+"%1b[5~" first output Some(35.125167ms) bytes 41
+"%1b[6~" first output Some(47.472541ms) bytes 41
+"%1b[3~" first output Some(33.992583ms) bytes 41
+"%1b[Z" first output Some(36.648709ms) bytes 40
+"%01%05%1a%1c" first output Some(75.090083ms) bytes 101
+"%1f" first output Some(46.331334ms) bytes 40
+"%00" first output Some(41.272958ms) bytes 40
+"%7f" first output Some(15.455416ms) bytes 40
+"%09" first output Some(51.133708ms) bytes 38
+"%1b" first output Some(40.095458ms) bytes 40
+"%1bb" first output Some(63.408792ms) bytes 58
+"a%0ab" first output Some(40.607583ms) bytes 74
+"%1b[1;5C" first output Some(48.4445ms) bytes 62
+"%1bOP" first output Some(29.692208ms) bytes 59
+"%1b[15~" first output Some(52.849292ms) bytes 61
+343.653 b'\x1b[H'
+343.897 b'\x1b[F'
+344.149 b'\x1b[5~'
+344.399 b'\x1b[6~'
+344.654 b'\x1b[3~'
+344.903 b'\x1b[Z'
+345.155 b'\x01'
+345.179 b'\x05'
+345.180 b'\x1a'
+345.196 b'\x1c'
+345.410 b'\x1f'
+345.659 b'\x00'
+345.910 b'\x7f'
+346.163 b'\t'
+346.416 b'\x1b'
+346.679 b'\x1b'
+346.696 b'b'
+346.921 b'a'
+346.948 b'\n'
+346.948 b'b'
+347.171 b'\x1b'
+347.196 b'[1;5C'
+347.424 b'\x1b'
+347.446 b'OP'
+347.675 b'\x1b'
+347.696 b'[15~'
+== paste
+termapp:44:1:/dev/ttys004 | Terminal.app · Terminal (ttys004) | cat
+termapp:43:1:/dev/ttys003 | Terminal.app · Terminal (ttys003) | Python
+termapp:39:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | -bash
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+"" first output Some(334.547834ms) bytes 819
+Ok(())
+"line 001 中文 abcdefghijklmnop%0dline 002 中文 abcdefghijklmnop%0dline 003 中文 abcdefghijklmnop%0dline 004 中文 abcdefghijklmnop%0dline 005 中文 abcdefghijklmnop%0dline 006 中文 abcdefghijklmnop%0dline 007 中文 abcdefghijklmnop%0dline 008 中文 abcdefghijklmnop%0dline 009 中文 abcdefghijklmnop%0dline 010 中文 abcdefghijklmnop%0dline 011 中文 abcdefghijklmnop%0dline 012 中文 abcdefghijklmnop%0dline 013 中文 abcdefghijklmnop%0dline 014 中文 abcdefghijklmnop%0dline 015 中文 abcdefghijklmnop%0dline 016 中文 abcdefghijklmnop%0dline 017 中文 abcdefghijklmnop%0dline 018 中文 abcdefghijklmnop%0dline 019 中文 abcdefghijklmnop%0dline 020 中文 abcdefghijklmnop%0dline 021 中文 abcdefghijklmnop%0dline 022 中文 abcdefghijklmnop%0dline 023 中文 abcdefghijklmnop%0dline 024 中文 abcdefghijklmnop%0dline 025 中文 abcdefghijklmnop%0dline 026 中文 abcdefghijklmnop%0dline 027 中文 abcdefghijklmnop%0dline 028 中文 abcdefghijklmnop%0dline 029 中文 abcdefghijklmnop%0dline 030 中文 abcdefghijklmnop%0dline 031 中文 abcdefghijklmnop%0dline 032 中文 abcdefghijklmnop%0dline 033 中文 abcdefghijklmnop%0dline 034 中文 abcdefghijklmnop%0dline 035 中文 abcdefghijklmnop%0dline 036 中文 abcdefghijklmnop%0dline 037 中文 abcdefghijklmnop%0dline 038 中文 abcdefghijklmnop%0dline 039 中文 abcdefghijklmnop%0dline 040 中文 abcdefghijklmnop%0dline 041 中文 abcdefghijklmnop%0dline 042 中文 abcdefghijklmnop%0dline 043 中文 abcdefghijklmnop%0dline 044 中文 abcdefghijklmnop%0dline 045 中文 abcdefghijklmnop%0dline 046 中文 abcdefghijklmnop%0dline 047 中文 abcdefghijklmnop%0dline 048 中文 abcdefghijklmnop%0dline 049 中文 abcdefghijklmnop%0dline 050 中文 abcdefghijklmnop%0dline 051 中文 abcdefghijklmnop%0dline 052 中文 abcdefghijklmnop%0dline 053 中文 abcdefghijklmnop%0dline 054 中文 abcdefghijklmnop%0dline 055 中文 abcdefghijklmnop%0dline 056 中文 abcdefghijklmnop%0dline 057 中文 abcdefghijklmnop%0dline 058 中文 abcdefghijklmnop%0dline 059 中文 abcdefghijklmnop%0dline 060 中文 abcdefghijklmnop%0dline 061 中文 abcdefghijklmnop%0dline 062 中文 abcdefghijklmnop%0dline 063 中文 abcdefghijklmnop%0dline 064 中文 abcdefghijklmnop%0dline 065 中文 abcdefghijklmnop%0dline 066 中文 abcdefghijklmnop%0dline 067 中文 abcdefghijklmnop%0dline 068 中文 abcdefghijklmnop%0dline 069 中文 abcdefghijklmnop%0dline 070 中文 abcdefghijklmnop%0dline 071 中文 abcdefghijklmnop%0dline 072 中文 abcdefghijklmnop%0dline 073 中文 abcdefghijklmnop%0dline 074 中文 abcdefghijklmnop%0dline 075 中文 abcdefghijklmnop%0dline 076 中文 abcdefghijklmnop%0dline 077 中文 abcdefghijklmnop%0dline 078 中文 abcdefghijklmnop%0dline 079 中文 abcdefghijklmnop%0dline 080 中文 abcdefghijklmnop%0dline 081 中文 abcdefghijklmnop%0dline 082 中文 abcdefghijklmnop%0dline 083 中文 abcdefghijklmnop%0dline 084 中文 abcdefghijklmnop%0dline 085 中文 abcdefghijklmnop%0dline 086 中文 abcdefghijklmnop%0dline 087 中文 abcdefghijklmnop%0dline 088 中文 abcdefghijklmnop%0dline 089 中文 abcdefghijklmnop%0dline 090 中文 abcdefghijklmnop%0dline 091 中文 abcdefghijklmnop%0dline 092 中文 abcdefghijklmnop%0dline 093 中文 abcdefghijklmnop%0dline 094 中文 abcdefghijklmnop%0dline 095 中文 abcdefghijklmnop%0dline 096 中文 abcdefghijklmnop%0dline 097 中文 abcdefghijklmnop%0dline 098 中文 abcdefghijklmnop%0dline 099 中文 abcdefghijklmnop%0dline 100 中文 abcdefghijklmnop%0dline 101 中文 abcdefghijklmnop%0dline 102 中文 abcdefghijklmnop%0dline 103 中文 abcdefghijklmnop%0dline 104 中文 abcdefghijklmnop%0dline 105 中文 abcdefghijklmnop%0dline 106 中文 abcdefghijklmnop%0dline 107 中文 abcdefghijklmnop%0dline 108 中文 abcdefghijklmnop%0dline 109 中文 abcdefghijklmnop%0dline 110 中文 abcdefghijklmnop%0dline 111 中文 abcdefghijklmnop%0dline 112 中文 abcdefghijklmnop%0dline 113 中文 abcdefghijklmnop%0dline 114 中文 abcdefghijklmnop%0dline 115 中文 abcdefghijklmnop%0dline 116 中文 abcdefghijklmnop%0dline 117 中文 abcdefghijklmnop%0dline 118 中文 abcdefghijklmnop%0dline 119 中文 abcdefghijklmnop%0dline 120 中文 abcdefghijklmnop%0d" first output None bytes 0
+Ok(())
+"%03" first output Some(289.328583ms) bytes 29
+     120 pasted.log
+compared
+== hidden tab, switched away, closed
+termapp:47:1:/dev/ttys005 | Terminal.app · Terminal (ttys005) | -bash
+termapp:44:1:/dev/ttys004 | Terminal.app · Terminal (ttys004) | -bash
+termapp:43:1:/dev/ttys003 | Terminal.app · Terminal (ttys003) | Python
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+termapp:39:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | -bash
+"" first output Some(645.763416ms) bytes 1019
+Ok(())
+"echo tab%0d" first output Some(59.079958ms) bytes 60
+"@sh osascript -e 'tell application \"Terminal\" to set index of window id 47 to 1'" first output None bytes 0
+Ok(())
+"echo again%0d" first output Some(88.413459ms) bytes 67
+Ok(())
+"exec true%0d" first output Some(40.458083ms) bytes 70
+"@sh osascript -e 'tell application \"Terminal\" to close window id 39'" first output None bytes 0
+closed: Terminal.app 窗口已关闭 after 4.070557167s
+"LSDisplayName"="Finder"

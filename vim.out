@@ -1,0 +1,60 @@
+[?25l[HLast login: Fri Jan  1 11:51:50 on ttys001[K
+cd /Users/runner/work/dingdingremote/dingdingremote; PS1='\$ '; clear; echo second[K
+[K
+The default interactive shell is now zsh.[K
+To update your account to use zsh, please run `chsh -s /bin/zsh`.[K
+For more details, please visit https://support.apple.com/kb/HT208050.[K
+iad20-fj924-e57bb83e-d5b9-453f-80f4-3e773aa98bcb-064C6566DD88:~ runner$ cd /Users/runner/work/dingdingremote/dingdingrem
+ote; PS1='\$ '; clear; echo second[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+second[K
+$ [K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[2;3H[?25h[?25l[2;1H$ vim -u NONE -N t.txt[K[3;1H[?25h[?25l[1;1H[K[2;1H~                                                                                                                       [3;1H~                                                                                                                       [4;1H~                                                                                                                       [5;1H~                                                                                                                       [6;1H~                                                                                                                       [7;1H~                                                                                                                       [8;1H~                                                                                                                       [9;1H~                                                                                                                       [10;1H~                                                                                                                       [11;1H~                                                                                                                       [12;1H~                                                                                                                       [13;1H~                                                                                                                       [14;1H~                                                                                                                       [15;1H~                                                                                                                       [16;1H~                                                                                                                       [17;1H~                                                                                                                       [18;1H~                                                                                                                       [19;1H~                                                                                                                       [20;1H~                                                                                                                       [21;1H~                                                                                                                       [22;1H~                                                                                                                       [23;1H~                                                                                                                       [24;1H~                                                                                                                       [25;1H~                                                                                                                       [26;1H~                                                                                                                       [27;1H~                                                                                                                       [28;1H~                                                                                                                       [29;1H~                                                                                                                       [30;1H"t.txt" [New][K[1;1H[?25h[?25l[1;1Hhello 你好[K[2;1Hline two[K[30;1H                                                                                                             ^[[K[2;8H[?25h[?25l[3;1Hline two[K[4;1Hline two[K[5;1Hline two[K[6;1Hline two[K[7;1Hline two[K[8;1Hline two[K[9;1Hline two[K[10;1Hline two[K[11;1Hline two[K[12;1Hline two[K[13;1Hline two[K[14;1Hline two[K[15;1Hline two[K[16;1Hline two[K[17;1Hline two[K[18;1Hline two[K[19;1Hline two[K[20;1Hline two[K[21;1Hline two[K[22;1Hline two[K[23;1Hline two[K[24;1Hline two[K[25;1Hline two[K[26;1Hline two[K[27;1Hline two[K[28;1Hline two[K[29;1Hline two[K[30;1H40 more lines                                                                                                [K[3;1H[?25h[?25l[30;1H40 more lines                                                                                                  [K[1;1H[?25h[?25l[1;1Hhello 你好 end[K[30;1H             [K[1;14H[?25h[?25l[30;1H                                                                                                             ^[[K[1;14H[?25h[?25l[1;1Hline two[K[16;1H~                                                                                                                       [17;1H~                                                                                                                       [18;1H~                                                                                                                       [19;1H~                                                                                                                       [20;1H~                                                                                                                       [21;1H~                                                                                                                       [22;1H~                                                                                                                       [23;1H~                                                                                                                       [24;1H~                                                                                                                       [25;1H~                                                                                                                       [26;1H~                                                                                                                       [27;1H~                                                                                                                       [28;1H~                                                                                                                       [29;1H~                                                                                                                       [30;1H[K[1;1H[?25h[?25l[1;1H 28 line two[K[2;1H 29 line two[K[3;1H 30 line two[K[4;1H 31 line two[K[5;1H 32 line two[K[6;1H 33 line two[K[7;1H 34 line two[K[8;1H 35 line two[K[9;1H 36 line two[K[10;1H 37 line two[K[11;1H 38 line two[K[12;1H 39 line two[K[13;1H 40 line two[K[14;1H 41 line two[K[15;1H 42 line two[K[30;1H:set nu[K[1;5H[?25h

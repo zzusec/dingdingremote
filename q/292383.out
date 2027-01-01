@@ -1,0 +1,31 @@
+second
+$ vim -u NONE -N t.txt
+$ head -3 t.txt
+hello 你好 end
+line two
+line two
+$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

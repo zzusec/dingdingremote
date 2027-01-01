@@ -1,0 +1,60 @@
+[?25l[HLast login: Fri Jan  1 11:51:53 on ttys002[K
+[K
+The default interactive shell is now zsh.[K
+To update your account to use zsh, please run `chsh -s /bin/zsh`.[K
+For more details, please visit https://support.apple.com/kb/HT208050.[K
+iad20-fj924-e57bb83e-d5b9-453f-80f4-3e773aa98bcb-064C6566DD88:~ runner$ cd /Users/runner/work/dingdingremote/dingdingrem
+ote; PS1='\$ '; clear; /opt/homebrew/bin/python3 keys.py keys.log[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+RAW keys.log[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[2;1H[?25h[?25l[2;1Hgot b'\x1b[H'[K[3;1H[?25h[?25l[3;1Hgot b'\x1b[F'[K[4;1H[?25h[?25l[4;1Hgot b'\x1b[5~'[K[5;1H[?25h[?25l[5;1Hgot b'\x1b[6~'[K[6;1H[?25h[?25l[6;1Hgot b'\x1b[3~'[K[7;1H[?25h[?25l[7;1Hgot b'\x1b[Z'[K[8;1H[?25h[?25l[8;1Hgot b'\x01'[K[9;1Hgot b'\x05'[K[10;1Hgot b'\x1a'[K[11;1Hgot b'\x1c'[K[12;1H[?25h[?25l[12;1Hgot b'\x1f'[K[13;1H[?25h[?25l[13;1Hgot b'\x00'[K[14;1H[?25h[?25l[14;1Hgot b'\x7f'[K[15;1H[?25h[?25l[15;1Hgot b'\t'[K[16;1H[?25h[?25l[16;1Hgot b'\x1b'[K[17;1H[?25h[?25l[17;1Hgot b'\x1b'[K[18;1Hgot b'b'[K[19;1H[?25h[?25l[19;1Hgot b'a'[K[20;1Hgot b'\n'[K[21;1Hgot b'b'[K[22;1H[?25h[?25l[22;1Hgot b'\x1b'[K[23;1Hgot b'[1;5C'[K[24;1H[?25h[?25l[24;1Hgot b'\x1b'[K[25;1Hgot b'OP'[K[26;1H[?25h[?25l[26;1Hgot b'\x1b'[K[27;1Hgot b'[15~'[K[28;1H[?25h

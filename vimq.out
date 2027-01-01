@@ -1,0 +1,90 @@
+[?25l[HLast login: Fri Jan  1 11:51:50 on ttys001[K
+cd /Users/runner/work/dingdingremote/dingdingremote; PS1='\$ '; clear; echo second[K
+[K
+The default interactive shell is now zsh.[K
+To update your account to use zsh, please run `chsh -s /bin/zsh`.[K
+For more details, please visit https://support.apple.com/kb/HT208050.[K
+iad20-fj924-e57bb83e-d5b9-453f-80f4-3e773aa98bcb-064C6566DD88:~ runner$ cd /Users/runner/work/dingdingremote/dingdingrem
+ote; PS1='\$ '; clear; echo second[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+second[K
+$ vim -u NONE -N t.txt[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+ 28 line two[K
+ 29 line two[K
+ 30 line two[K
+ 31 line two[K
+ 32 line two[K
+ 33 line two[K
+ 34 line two[K
+ 35 line two[K
+ 36 line two[K
+ 37 line two[K
+ 38 line two[K
+ 39 line two[K
+ 40 line two[K
+ 41 line two[K
+ 42 line two[K
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+:set nu[K[1;5H[?25h[?25l[1;1Hsecond[K[2;1H$ vim -u NONE -N t.txt[K[3;1H$ [K[4;1H[K[5;1H[K[6;1H[K[7;1H[K[8;1H[K[9;1H[K[10;1H[K[11;1H[K[12;1H[K[13;1H[K[14;1H[K[15;1H[K[16;1H[K[17;1H[K[18;1H[K[19;1H[K[20;1H[K[21;1H[K[22;1H[K[23;1H[K[24;1H[K[25;1H[K[26;1H[K[27;1H[K[28;1H[K[29;1H[K[30;1H[K[3;3H[?25h[?25l[3;1H$ head -3 t.txt[K[4;1H[?25h[?25l[4;1Hhello 你好 end[K[5;1Hline two[K[6;1Hline two[K[7;1H$ [K[7;3H[?25h

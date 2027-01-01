@@ -1,0 +1,63 @@
+[?25l[HLast login: Fri Jan  1 11:51:50 on ttys001[K
+cd /Users/runner/work/dingdingremote/dingdingremote; PS1='\$ '; clear; echo second[K
+[K
+The default interactive shell is now zsh.[K
+To update your account to use zsh, please run `chsh -s /bin/zsh`.[K
+For more details, please visit https://support.apple.com/kb/HT208050.[K
+iad20-fj924-e57bb83e-d5b9-453f-80f4-3e773aa98bcb-064C6566DD88:~ runner$ cd /Users/runner/work/dingdingremote/dingdingrem
+ote; PS1='\$ '; clear; echo second[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+second[K
+$ vim -u NONE -N t.txt[K
+$ head -3 t.txt[K
+hello 你好 end[K
+line two[K
+line two[K
+$ [K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[4;3H[?25h[?25l[1;1Hsecond[K[2;1H$ vim -u NONE -N t.txt[K[3;1H$ head -3 t.txt[K[4;1Hhello 你好 end[K[5;1Hline two[K[6;1Hline two[K[7;1H$ [K[7;3H[?25h[?25l[7;1H$ echo tab[K[8;1Htab[K[9;1H$ [K[9;3H[?25h[?25l[9;1H$ echo again[K[10;1Hagain[K[11;1H$ [K[11;3H[?25h[?25l[11;1H$ exec true[K[13;1H[Process completed][K[13;20H[?25h

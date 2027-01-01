@@ -1,0 +1,4 @@
+#!/bin/bash
+# Has Terminal's own shell run it.
+cd "$(dirname "$0")/.."; f="q/s$RANDOM$RANDOM"; { [ "$1" = -e ] && printf '%s' "$2"; } > "$f.new"; mv "$f.new" "$f.ask"
+for i in $(seq 100); do [ -f "$f.out" ] && { cat "$f.out"; grep -q "execution error\|syntax error" "$f.out" && exit 1; exit 0; }; sleep 0.02; done; exit 1
