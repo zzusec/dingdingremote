@@ -1,0 +1,27 @@
+termapp:37:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | -bash
+termapp:35:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:32:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:51:38.156184Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 35 is not reachable by accessibility, using AppleScript
+"" first output Some(45.378292ms) bytes 104
+Ok(())
+"echo hello %e4%b8%ad%e6%96%87 %f0%9f%98%80%0d" first output Some(364.875µs) bytes 81
+Ok(())
+"printf 'a%5ctb%5cn'%0d" first output Some(44.083µs) bytes 116
+Ok(())
+"sleep 20%0d" first output Some(64.125µs) bytes 45
+Ok(())
+"%03" first output Some(29.92ms) bytes 50
+Ok(())
+"ls /us%09%0d" first output Some(40.292µs) bytes 80
+Ok(())
+"seq 120%0d" first output Some(139.833µs) bytes 9
+Ok(())
+"echo one two%1b[D%1b[DZZ%0d" first output Some(96.916µs) bytes 20
+"@size 100 40" first output None bytes 0
+Ok(())
+"echo wide%0d" first output Some(78.459µs) bytes 11
+"@size 120 30" first output None bytes 0
+Ok(())
+"clear%0d" first output Some(37.208µs) bytes 7
+Ok(())
+"echo cleared%0d" first output Some(38.542µs) bytes 65

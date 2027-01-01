@@ -1,0 +1,40 @@
+termapp:42:1:/dev/ttys003 | Terminal.app · Terminal (ttys003) | Python
+termapp:37:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+termapp:35:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:32:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:52:00.740632Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 42 is not reachable by accessibility, using AppleScript
+"" first output Some(39.951459ms) bytes 108
+Ok(())
+"%1b[H" first output Some(43.459µs) bytes 2
+Ok(())
+"%1b[F" first output Some(15.825458ms) bytes 2
+Ok(())
+"%1b[5~" first output Some(36.458µs) bytes 3
+Ok(())
+"%1b[6~" first output Some(40.541µs) bytes 3
+Ok(())
+"%1b[3~" first output Some(14.459875ms) bytes 3
+Ok(())
+"%1b[Z" first output Some(37.375µs) bytes 2
+Ok(())
+"%01%05%1a%1c" first output None bytes 0
+Ok(())
+"%1f" first output None bytes 0
+Ok(())
+"%00" first output None bytes 0
+Ok(())
+"%7f" first output Some(74.791µs) bytes 3
+Ok(())
+"%09" first output None bytes 0
+Ok(())
+"%1b" first output None bytes 0
+Ok(())
+"%1bb" first output Some(78.042µs) bytes 1
+Ok(())
+"a%0ab" first output Some(51.053583ms) bytes 4
+Ok(())
+"%1b[1;5C" first output Some(122.070875ms) bytes 57
+Ok(())
+"%1bOP" first output Some(57.292µs) bytes 2
+Ok(())
+"%1b[15~" first output Some(57.327417ms) bytes 4

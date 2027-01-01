@@ -1,0 +1,18 @@
+termapp:45:1:/dev/ttys004 | Terminal.app · Terminal (ttys004) | -bash
+termapp:42:1:/dev/ttys003 | Terminal.app · Terminal (ttys003) | Python
+termapp:35:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:32:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+termapp:37:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+[2m2027-01-01T11:52:13.796176Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 37 is not reachable by accessibility, using AppleScript
+"" first output Some(76.670125ms) bytes 2734
+Ok(())
+"echo tab%0d" first output Some(36.167µs) bytes 10
+"@sh osascript -e 'tell application \"Terminal\" to set index of window id 45 to 1'" first output None bytes 0
+Ok(())
+"echo again%0d" first output Some(95.708µs) bytes 12
+Ok(())
+"exec true%0d" first output Some(44.875µs) bytes 11
+"@sh osascript -e 'tell application \"Terminal\" to close window id 37'" first output None bytes 0
+"@sh sleep 4" first output None bytes 0
+Ok(())
+"x" first output Some(61.458µs) bytes 1

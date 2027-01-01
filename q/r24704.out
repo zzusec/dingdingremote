@@ -1,0 +1,9 @@
+termapp:37:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+termapp:35:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:32:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:51:53.640929Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 37 is not reachable by accessibility, using AppleScript
+"" first output Some(25.780291ms) bytes 3324
+Ok(())
+":wq%0d" first output Some(111.291µs) bytes 5
+Ok(())
+"head -3 t.txt%0d" first output Some(38.583µs) bytes 15

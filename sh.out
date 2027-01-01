@@ -1,0 +1,29 @@
+[2J[H[38;5;75m── Terminal.app #35 · 1 (/dev/ttys001) ──[0m
+
+first
+$
+[32mterm.app>[0m echo hello 中文 😀
+[2K echo hello
+hello
+$
+[32mterm.app>[0m 中文😀printf 'a\tb\n'
+[2K 中文😀printf 'a\tb\n'
+-bash: 中文😀printf: command not found
+$
+[32mterm.app>[0m sleep 20
+[2K sleep 20
+[32mterm.app>[0m ^C
+[32mterm.app>[0m [2K$
+[32mterm.app>[0m ls /us
+[2K ls /us
+ls: /us: No such file or directory
+$
+[32mterm.app>[0m seq 120
+echo one two[D[DZZ
+echo wide
+clear
+echo cleared
+[2K echo cleared
+cleared
+$
+[32mterm.app>[0m 

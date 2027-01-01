@@ -1,0 +1,107 @@
+26.7.3
+w1=35 w2=37 pid=1316
+"LSDisplayName"="Finder"
+== shell
+termapp:37:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | -bash
+termapp:35:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:32:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:51:38.156184Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 35 is not reachable by accessibility, using AppleScript
+"" first output Some(45.378292ms) bytes 104
+Ok(())
+"echo hello %e4%b8%ad%e6%96%87 %f0%9f%98%80%0d" first output Some(364.875µs) bytes 81
+Ok(())
+"printf 'a%5ctb%5cn'%0d" first output Some(44.083µs) bytes 116
+Ok(())
+"sleep 20%0d" first output Some(64.125µs) bytes 45
+Ok(())
+"%03" first output Some(29.92ms) bytes 50
+Ok(())
+"ls /us%09%0d" first output Some(40.292µs) bytes 80
+Ok(())
+"seq 120%0d" first output Some(139.833µs) bytes 9
+Ok(())
+"echo one two%1b[D%1b[DZZ%0d" first output Some(96.916µs) bytes 20
+"@size 100 40" first output None bytes 0
+Ok(())
+"echo wide%0d" first output Some(78.459µs) bytes 11
+"@size 120 30" first output None bytes 0
+Ok(())
+"clear%0d" first output Some(37.208µs) bytes 7
+Ok(())
+"echo cleared%0d" first output Some(38.542µs) bytes 65
+"LSDisplayName"="Finder"
+== vim
+termapp:37:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | -bash
+termapp:35:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:32:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:51:46.448864Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 37 is not reachable by accessibility, using AppleScript
+"" first output Some(38.767916ms) bytes 105
+Ok(())
+"vim -u NONE -N t.txt%0d" first output Some(90.083µs) bytes 1403
+Ok(())
+"ihello %e4%bd%a0%e5%a5%bd%0dline two%1b" first output Some(72.875µs) bytes 1417
+Ok(())
+"yy40p" first output Some(84.208µs) bytes 5
+Ok(())
+"gg" first output Some(76.186ms) bytes 2
+Ok(())
+"A end%1b" first output Some(37.459µs) bytes 5
+Ok(())
+"%06" first output None bytes 0
+Ok(())
+":set nu%0d" first output Some(47.583µs) bytes 9
+termapp:37:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+termapp:35:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:32:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:51:53.640929Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 37 is not reachable by accessibility, using AppleScript
+"" first output Some(25.780291ms) bytes 3324
+Ok(())
+":wq%0d" first output Some(111.291µs) bytes 5
+Ok(())
+"head -3 t.txt%0d" first output Some(38.583µs) bytes 15
+head: t.txt: No such file or directory
+== keys
+termapp:42:1:/dev/ttys003 | Terminal.app · Terminal (ttys003) | Python
+termapp:37:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+termapp:35:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:32:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:52:00.740632Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 42 is not reachable by accessibility, using AppleScript
+"" first output Some(39.951459ms) bytes 108
+"%1b[H" first output Some(43.459µs) bytes 2
+"%1b[F" first output Some(15.825458ms) bytes 2
+"%1b[5~" first output Some(36.458µs) bytes 3
+"%1b[6~" first output Some(40.541µs) bytes 3
+"%1b[3~" first output Some(14.459875ms) bytes 3
+"%1b[Z" first output Some(37.375µs) bytes 2
+"%01%05%1a%1c" first output None bytes 0
+"%1f" first output None bytes 0
+"%00" first output None bytes 0
+"%7f" first output Some(74.791µs) bytes 3
+"%09" first output None bytes 0
+"%1b" first output None bytes 0
+"%1bb" first output Some(78.042µs) bytes 1
+"a%0ab" first output Some(51.053583ms) bytes 4
+"%1b[1;5C" first output Some(122.070875ms) bytes 57
+"%1bOP" first output Some(57.292µs) bytes 2
+"%1b[15~" first output Some(57.327417ms) bytes 4
+326.656 b'[H[F[5~[6~[3~[ba\r'
+== hidden tab, switched away, closed
+termapp:45:1:/dev/ttys004 | Terminal.app · Terminal (ttys004) | -bash
+termapp:42:1:/dev/ttys003 | Terminal.app · Terminal (ttys003) | Python
+termapp:35:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:32:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+termapp:37:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+[2m2027-01-01T11:52:13.796176Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 37 is not reachable by accessibility, using AppleScript
+"" first output Some(76.670125ms) bytes 2734
+Ok(())
+"echo tab%0d" first output Some(36.167µs) bytes 10
+"@sh osascript -e 'tell application \"Terminal\" to set index of window id 45 to 1'" first output None bytes 0
+Ok(())
+"echo again%0d" first output Some(95.708µs) bytes 12
+Ok(())
+"exec true%0d" first output Some(44.875µs) bytes 11
+"@sh osascript -e 'tell application \"Terminal\" to close window id 37'" first output None bytes 0
+"@sh sleep 4" first output None bytes 0
+Ok(())
+"x" first output Some(61.458µs) bytes 1
+"LSDisplayName"="Finder"
