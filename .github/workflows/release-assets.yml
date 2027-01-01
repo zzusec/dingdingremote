@@ -1,0 +1,21 @@
+name: release-assets
+
+on:
+  push:
+    branches: [release-assets]
+    paths: [request]
+
+concurrency: release-assets
+
+permissions:
+  contents: write # the packages are added to a draft release
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash fetch.sh
