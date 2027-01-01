@@ -1,0 +1,82 @@
+26.7.3
+w1=37 w2=39 pid=1245
+accessibility=1 post=1
+39, 37, 34, runner — Python raw.py two.log — 120×30, runner — Python raw.py one.log — 120×30, runner — server.command — osascript ◂ server.command — 120×30
+"LSDisplayName"="Terminal"
+"LSDisplayName"="Finder"
+window 39 main 1
+window 37 main 0
+window 34 main 0
+-- raise one in the background by accessibility, then type at once
+main 0 raise 0
+main after 2 ms: 1
+"LSDisplayName"="Finder"
+-- raise two, type at once
+main 0 raise 0
+main after 2 ms: 1
+"LSDisplayName"="Finder"
+-- minimized
+window 39 main 1
+window 34 main 0
+window 37 main 0
+main 0 raise 0
+main after 517 ms: 1
+window 37 main Optional(1) chars 536 cursor 517 cursor line 11 of 30 col 0 ms 9
+window 39 main Optional(0) chars 526 cursor 506 cursor line 10 of 30 col 0 ms 1
+window 34 main Optional(0) chars 460 cursor 438 cursor line 8 of 30 col 0 ms 5
+-- hidden app
+main 0 raise 0
+main after 2 ms: 1
+-- pinyin on
+com.apple.inputmethod.SCIM enable 0 select -50
+current com.apple.keylayout.US
+com.apple.inputmethod.SCIM.ITABC enable 0 select 0
+current com.apple.inputmethod.SCIM.ITABC
+-- pinyin on, no-op key code 255
+com.apple.keylayout.ABC enable 0 select 0
+current com.apple.keylayout.ABC
+== one
+-- raise one in the background by accessibility, then type at once
+982.210 b'one1'
+-- raise two, type at once
+-- minimized
+985.599 b'min'
+-- hidden app
+-- pinyin on
+990.244 b'a'
+990.758 b'ls -la'
+991.245 b'\xe4\xb8\xad\xe6\x96\x87'
+991.743 b'\r'
+992.194 b'\x1b[A'
+992.278 b'\x03'
+-- pinyin on, no-op key code 255
+994.074 b'b'
+994.541 b'pwd'
+995.028 b'\r'
+996.912 b'c'
+== two
+-- raise one in the background by accessibility, then type at once
+-- raise two, type at once
+982.987 b'two1'
+-- minimized
+-- hidden app
+-- pinyin on
+-- pinyin on, no-op key code 255
+== cursor at row 5 column 14 in 46
+window 46 main Optional(1) chars 489 cursor 463 cursor line 34 of 60 col 13 ms 2
+window 37 main Optional(0) chars 656 cursor 647 cursor line 21 of 30 col 0 ms 1
+window 39 main Optional(0) chars 526 cursor 506 cursor line 10 of 30 col 0 ms 1
+window 34 main Optional(0) chars 460 cursor 438 cursor line 8 of 30 col 0 ms 1
+== alternate screen in 47, cursor row 3 column 4
+window 47 main Optional(1) chars 570 cursor 537 cursor line 71 of 98 col 0 ms 1
+window 46 main Optional(0) chars 489 cursor 463 cursor line 34 of 60 col 13 ms 3
+window 37 main Optional(0) chars 656 cursor 647 cursor line 21 of 30 col 0 ms 2
+window 39 main Optional(0) chars 526 cursor 506 cursor line 10 of 30 col 0 ms 1
+window 34 main Optional(0) chars 460 cursor 438 cursor line 8 of 30 col 0 ms 1
+== wrapped lines in 48
+window 48 main Optional(1) chars 8467 cursor 8466 cursor line 48 of 49 col 0 ms 3
+window 47 main Optional(0) chars 570 cursor 537 cursor line 71 of 98 col 0 ms 1
+window 46 main Optional(0) chars 489 cursor 463 cursor line 34 of 60 col 13 ms 0
+window 37 main Optional(0) chars 656 cursor 647 cursor line 21 of 30 col 0 ms 0
+window 39 main Optional(0) chars 526 cursor 506 cursor line 10 of 30 col 0 ms 0
+window 34 main Optional(0) chars 460 cursor 438 cursor line 8 of 30 col 0 ms 0

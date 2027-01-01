@@ -1,0 +1,18 @@
+-- raise one in the background by accessibility, then type at once
+982.210 b'one1'
+-- raise two, type at once
+-- minimized
+985.599 b'min'
+-- hidden app
+-- pinyin on
+990.244 b'a'
+990.758 b'ls -la'
+991.245 b'\xe4\xb8\xad\xe6\x96\x87'
+991.743 b'\r'
+992.194 b'\x1b[A'
+992.278 b'\x03'
+-- pinyin on, no-op key code 255
+994.074 b'b'
+994.541 b'pwd'
+995.028 b'\r'
+996.912 b'c'
