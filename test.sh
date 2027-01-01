@@ -25,14 +25,26 @@ seen() { osa "tell application \"Terminal\" to get contents of selected tab of w
 P=$(pgrep -x Terminal)
 W1=$(open_sh "echo first"); W2=$(open_sh "echo second"); G=$(geo $W1); echo "w1=$W1 w2=$W2 pid=$P size=$G"
 open -a Finder; sleep 1; front
-echo "== shell, in the background"; ./bridge $P $W1 120 30 $G sh.out 500 "echo hello %e4%b8%ad%e6%96%87 %f0%9f%98%80" "%0d" "echo abX" "%7f" "%0d" "sleep 20%0d" "%03" "%1b[A%1b[A%0d" "seq 120%0d" "printf 'a\tb\n'%0d" "echo one two" "%1b[D%1b[D" "ZZ" "%0d"; seen $W1 sh; front
-echo "== vim"; ./bridge $P $W2 120 30 $G vim.out 700 "vim -u NONE -N t.txt%0d" "ihello %e4%bd%a0%e5%a5%bd%0dline two" "%1b" "yy5p" "gg" "A end%1b" ":set nu%0d"; seen $W2 vim
-./bridge $P $W2 120 30 $G vimq.out 700 ":wq%0d" "cat t.txt%0d"; seen $W2 vimq; cat t.txt
-echo "== pinyin on"; ./term source com.apple.inputmethod.SCIM.ITABC; ./bridge $P $W1 120 30 $G py.out 500 "ls -d /usr%0d" "echo %e4%b8%ad%0d" "%03"; seen $W1 py; ./term source com.apple.keylayout.ABC
-echo "== smaller and larger screens"; ./bridge $P $W1 60 20 $G small.out 300; ./bridge $P $W1 150 45 $G large.out 300; seen $W1 large
-echo "== long history"; W3=$(open_sh "seq 60000"); sleep 3; ./bridge $P $W3 120 30 $G long.out 600 "echo end%0d" "seq 300%0d"; seen $W3 long
-echo "== minimised"; osa "tell application \"Terminal\" to set miniaturized of window id $W1 to true"; sleep 1; ./bridge $P $W1 120 30 $G mini.out 1000 "echo mini%0d"; seen $W1 mini
-echo "== tabs"; ./term raise $P $W2; osa 'tell application "Terminal" to activate'; sleep 1; ./post $P key 17 0x100000; sleep 2
-osa 'tell application "Terminal" to get {id, name, count of tabs} of windows'; osa 'tell application "Terminal" to get {tty, selected} of tabs of windows'; ./term list $P
-I=$(osa 'tell application "Terminal" to get id of windows' | tr -d ' ' | tr ',' '\n'); for w in $I; do echo "window $w"; ./bridge $P $w 120 30 $G tab$w.out 400 "echo in $w%0d" | head -3; done; osa 'tell application "Terminal" to get {id, selected of tabs} of windows'
-screencapture -x screen.png; touch q/stop
+cat > pos.py <<'X'
+import sys,time
+n=sys.argv[1]
+w=sys.stdout.write
+if n=="full": w("\n".join("r%d"%i for i in range(100)))
+if n=="top": w("\033[2J\033[3;1Hx")
+if n=="alt": w("\033[?1049h\033[2J\033[1;1Htop\033[30;1Hbottom\033[3;4H")
+if n=="altshort": w("\033[?1049h\033[2J\033[1;1Htop\033[10;1Hlast\033[3;4H")
+if n=="altlow": w("\033[?1049h\033[2J\033[1;1Htop\033[30;1Hbottom")
+if n=="first": w("\033[3J\033[2J\033[Honly")
+sys.stdout.flush(); time.sleep(60)
+X
+for n in full top alt altshort altlow first; do W=$(osa "tell application \"Terminal\"
+do script \"cd $D; $PY pos.py $n\"
+delay 1
+return id of front window
+end tell"); echo "== $n"; ./bridge $P $W 120 30 $G pos$n.out 100; seen $W pos$n; done
+echo "== tabs"; osa 'tell application "Terminal" to activate'; ./term raise $P $W2; sleep 0.5; ./post $P key 17 0x100000; sleep 2; open -a Finder; sleep 1; front; ./term list $P
+echo "-- selected of tab"; osa "tell application \"Terminal\" to set selected of tab 1 of window id $W2 to true"; sleep 0.5; ./term list $P; front
+echo "-- index of window"; osa "tell application \"Terminal\" to set index of window id $W2 to 1"; sleep 0.5; ./term list $P; front
+echo "-- frontmost of window"; osa "tell application \"Terminal\" to set frontmost of window id $W2 to true"; sleep 0.5; ./term list $P; front
+./bridge $P $W2 120 30 $G tab.out 500 "echo%09tab%0d" "ls /us%09%0d"; seen $W2 tab; front
+touch q/stop
