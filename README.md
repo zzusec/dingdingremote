@@ -9,43 +9,46 @@ ok    rc-host starts
 ok    rc-viewer starts
 ok    rc-daemon starts
 skip  hardware details: not in this version
+same size 1280x768            -> 768
+shrunk 1280x768 to 985x591    -> 768
+enlarged 640x400 to 1280x800  -> 400
 ok    rc-host keeps running
 FAIL  remote control on this computer, 30 frames  (timeout) ll,"super_res":false,"target_bitrate":4000000,"video_presented_frames":0}
-[2m2027-01-01T21:07:51.900390Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=4244955889 epoch=1 event=progress stage=Decoded ms=1824
-[2m2027-01-01T21:07:53.110351Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m direct UDP P2P endpoint 172.30.0.2:55694 failed video verification; keeping relay/tunnel
-[2m2027-01-01T21:07:53.110351Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=4244955889 epoch=1 event=superseded stage=Decoded ms=3151
-[2m2027-01-01T21:07:53.110351Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=4244955889 epoch=0 event=path stage=Handshake ms=0
-[2m2027-01-01T21:07:58.257812Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:50130"]
-[2m2027-01-01T21:08:03.216796Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
-[2m2027-01-01T21:08:18.453125Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:55589"]
-[2m2027-01-01T21:08:23.415039Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
-[2m2027-01-01T21:08:53.449218Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:52440"]
-[2m2027-01-01T21:08:58.241210Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
-[2m2027-01-01T21:07:50.305664Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m video_start id=4244955889 stage=sent ms=923 udp=false tunnel=true
-[2m2027-01-01T21:07:50.307617Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m direct UDP P2P media & fast-input active â†’ 172.30.0.2:61347 (handoff=true)
-[2m2027-01-01T21:07:50.356445Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m video_start id=4244955889 stage=sent ms=978 udp=true tunnel=true
-[2m2027-01-01T21:07:51.804687Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m adaptive fps: target now 22 fps
-[2m2027-01-01T21:07:58.618164Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m UDP P2P answer candidates=["172.30.0.2:62872"] peer_candidates=[172.30.0.2:50130]
-[2m2027-01-01T21:08:18.819335Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m UDP P2P answer candidates=["172.30.0.2:64036"] peer_candidates=[172.30.0.2:55589]
-[2m2027-01-01T21:08:53.814453Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m UDP P2P answer candidates=["172.30.0.2:63265"] peer_candidates=[172.30.0.2:52440]
-[2m2027-01-01T21:09:49.444335Z[0m [33m WARN[0m [2mrc_host[0m[2m:[0m UDP P2P answer send failed; keeping relay/tunnel
-[2m2027-01-01T21:09:49.445312Z[0m [33m WARN[0m [2mrc_host[0m[2m:[0m UDP P2P answer send failed; keeping relay/tunnel
-[2m2027-01-01T21:09:49.446289Z[0m [33m WARN[0m [2mrc_host[0m[2m:[0m UDP P2P answer send failed; keeping relay/tunnel
-[2m2027-01-01T21:09:49.444335Z[0m [33m WARN[0m [2mrc_host[0m[2m:[0m direct UDP P2P media disabled; falling back (relay_udp=false)
-[2m2027-01-01T21:09:49.469726Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m picture: captured 37 changed 8 sent 36 udp=Ok(false) 1280x768 4000000bps
-[OpenH264] this = 0x00000000005ef140, Warning:ParamValidationExt(), slice mode = SM_SIZELIMITED_SLICE, uiSliceSizeConstraint = 120000 ,uiMaxNalsize = 120000, will take uiMaxNalsize!
-[OpenH264] this = 0x00000000005ef140, Warning:ParamValidation(), AdaptiveQuant(1) is not supported yet for screen content, auto turned off
-[OpenH264] this = 0x00000000005ef140, Warning:ParamValidation(), BackgroundDetection(1) is not supported yet for screen content, auto turned off
-[OpenH264] this = 0x000000000064cc20, Warning:ParamValidationExt(), slice mode = SM_SIZELIMITED_SLICE, uiSliceSizeConstraint = 120000 ,uiMaxNalsize = 120000, will take uiMaxNalsize!
-[OpenH264] this = 0x000000000064cc20, Warning:ParamValidation(), AdaptiveQuant(1) is not supported yet for screen content, auto turned off
-[OpenH264] this = 0x000000000064cc20, Warning:ParamValidation(), BackgroundDetection(1) is not supported yet for screen content, auto turned off
-[OpenH264] this = 0x000000000064cd70, Warning:ParamValidationExt(), slice mode = SM_SIZELIMITED_SLICE, uiSliceSizeConstraint = 120000 ,uiMaxNalsize = 120000, will take uiMaxNalsize!
-[OpenH264] this = 0x000000000064cd70, Warning:ParamValidation(), AdaptiveQuant(1) is not supported yet for screen content, auto turned off
-[OpenH264] this = 0x000000000064cd70, Warning:ParamValidation(), BackgroundDetection(1) is not supported yet for screen content, auto turned off
-[OpenH264] this = 0x00000000080c3510, Warning:ParamVal
-idationExt(), slice mode = SM_SIZELIMITED_SLICE, uiSliceSizeConstraint = 120000 ,uiMaxNalsize = 120000, will take uiMaxNalsize!
-[OpenH264] this = 0x00000000080c3510, Warning:ParamValidation(), AdaptiveQuant(1) is not supported yet for screen content, auto turned off
-[OpenH264] this = 0x00000000080c3510, Warning:ParamValidation(), BackgroundDetection(1) is not supported yet for screen content, auto turned off
+[2m2027-01-01T21:24:30.099609Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=1 event=progress stage=Decoded ms=1196
+[2m2027-01-01T21:24:31.857421Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m direct UDP P2P endpoint 172.30.0.2:51374 failed video verification; keeping relay/tunnel
+[2m2027-01-01T21:24:31.857421Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=1 event=superseded stage=Decoded ms=3080
+[2m2027-01-01T21:24:31.857421Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=0 event=path stage=Handshake ms=0
+[2m2027-01-01T21:24:36.802734Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:59931"]
+[2m2027-01-01T21:24:41.593750Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
+[2m2027-01-01T21:24:56.314453Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:57068"]
+[2m2027-01-01T21:25:01.133789Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
+[2m2027-01-01T21:25:30.240234Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:57092"]
+[2m2027-01-01T21:25:34.926757Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
+CE, 
+uiSliceSizeConstrain
+t = 120000 
+,
+uiMaxN
+alsize = 120000,
+ 
+will t
+ak
+e 
+uiM
+axN
+alsize!
+
+[OpenH264] this = 0x0000
+0
+0
+00
+0060d8a0, W
+a
+rning:Par
+amVa
+lidati
+o
+n()
 ok    service: install
 ok    service: runs
 ok    service: remove
@@ -60,6 +63,8 @@ ok    uninstaller
 
 ![at-10-min.jpg](at-10-min.jpg)
 
+![at-12-min.jpg](at-12-min.jpg)
+
 ![at-8-min.jpg](at-8-min.jpg)
 
 ![end.jpg](end.jpg)
@@ -68,4 +73,4 @@ ok    uninstaller
 
 ![window.png](window.png)
 
-https://github.com/zzusec/dingdingremote/actions/runs/53141615939
+https://github.com/zzusec/dingdingremote/actions/runs/53143313783
