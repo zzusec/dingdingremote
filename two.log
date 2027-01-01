@@ -1,0 +1,12 @@
+-- do script abc -> one
+-- do script empty
+-- do script chinese
+-- do script escape [A
+-- do script return
+-- post, Terminal in background, one raised
+-- post, activated, one first
+-- fast text, 40 keys
+-- long text in one event
+-- two first, at once and a second later
+742.203 b'now'
+743.347 b'later'

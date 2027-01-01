@@ -1,0 +1,137 @@
+26.7.3
+w1=36 w2=39 pid=1253
+accessibility=1 post=1
+39, 36, 33, runner — Python raw.py two.log — 120×30, runner — Python raw.py one.log — 120×30, runner — server.command — osascript ◂ server.command — 120×30
+-- do script abc -> one
+tab 1 of window id 36
+-- do script empty
+tab 1 of window id 36
+-- do script chinese
+tab 1 of window id 36
+-- do script escape [A
+tab 1 of window id 36
+-- do script return
+tab 1 of window id 36
+-- post, Terminal in background, one raised
+"LSDisplayName"="Finder"
+-- post, activated, one first
+"LSDisplayName"="Terminal"
+-- fast text, 40 keys
+-- long text in one event
+-- two first, at once and a second later
+== one
+-- do script abc -> one
+718.355 b'abc\r'
+-- do script empty
+719.659 b'\r'
+-- do script chinese
+721.001 b'\xe4\xb8\xad\xe6\x96\x87\r'
+-- do script escape [A
+722.435 b'\x1b[A\r'
+-- do script return
+723.783 b'\r\r'
+-- post, Terminal in background, one raised
+727.297 b'bg'
+727.414 b'\r'
+-- post, activated, one first
+  text a
+730.163 b'a'
+  text 中文😀
+730.531 b'\xe4\xb8\xad\xe6\x96\x87\xf0\x9f\x98\x80'
+  key 36
+730.854 b'\r'
+  key 126
+731.182 b'\x1b[A'
+  key 53
+731.534 b'\x1b'
+  key 48
+731.978 b'\t'
+  key 51
+732.337 b'\x7f'
+  key 8 0x40000
+732.709 b'\x03'
+  key 48 0x20000
+733.041 b'\x1b[Z'
+  key 115
+  key 117
+733.761 b'\x1b[3~'
+-- fast text, 40 keys
+734.216 b'1'
+734.600 b'2'
+734.883 b'3'
+735.398 b'4'
+735.518 b'5'
+735.642 b'6'
+735.782 b'7'
+735.926 b'8'
+736.042 b'9'
+736.171 b'0'
+736.290 b'1'
+736.409 b'2'
+736.494 b'3'
+736.599 b'4'
+736.678 b'5'
+736.789 b'6'
+736.898 b'7'
+737.016 b'8'
+737.130 b'9'
+737.253 b'0'
+737.335 b'1'
+737.456 b'2'
+737.543 b'3'
+737.639 b'4'
+737.750 b'5'
+737.838 b'6'
+737.950 b'7'
+738.081 b'8'
+738.185 b'9'
+738.290 b'0'
+738.388 b'1'
+738.514 b'2'
+738.646 b'3'
+738.755 b'4'
+738.894 b'5'
+739.020 b'6'
+739.132 b'7'
+739.216 b'8'
+739.344 b'9'
+739.465 b'0'
+-- long text in one event
+740.708 b'the quick brown fox jumps over the lazy dog'
+-- two first, at once and a second later
+== two
+-- do script abc -> one
+-- do script empty
+-- do script chinese
+-- do script escape [A
+-- do script return
+-- post, Terminal in background, one raised
+-- post, activated, one first
+-- fast text, 40 keys
+-- long text in one event
+-- two first, at once and a second later
+742.203 b'now'
+743.347 b'later'
+== contents
+got b'8'
+got b'9'
+got b'0'
+got b'the quick brown fox jumps over the lazy dog'
+
+
+== size
+30, 120, true, login, -bash, Python
+== ax, Terminal active
+window 39 main Optional(1) chars 537 cursor 518 cursor line 11 of 30 col 0 ms 5
+window 36 main Optional(0) chars 1167 cursor 1166 cursor line 67 of 68 col 0 ms 1
+window 33 main Optional(0) chars 460 cursor 438 cursor line 8 of 30 col 0 ms 7
+== ax, in background
+window 39 main Optional(1) chars 537 cursor 518 cursor line 11 of 30 col 0 ms 1
+window 36 main Optional(0) chars 1167 cursor 1166 cursor line 67 of 68 col 0 ms 1
+window 33 main Optional(0) chars 460 cursor 438 cursor line 8 of 30 col 0 ms 0
+tab 1 of window id 48
+== ax, cursor at row 5 column 14
+window 48 main Optional(1) chars 426 cursor 403 cursor line 8 of 31 col 21 ms 2
+window 39 main Optional(0) chars 537 cursor 518 cursor line 11 of 30 col 0 ms 1
+window 36 main Optional(0) chars 1167 cursor 1166 cursor line 67 of 68 col 0 ms 1
+window 33 main Optional(0) chars 460 cursor 438 cursor line 8 of 30 col 0 ms 0
