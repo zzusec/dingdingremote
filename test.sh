@@ -1,5 +1,6 @@
 sw_vers -productVersion
 clang -o post post.c -framework ApplicationServices || exit 1
+clang -o term term.c -framework ApplicationServices -framework Carbon || exit 1
 swiftc -o ax ax.swift 2>&1 | grep error: ; chmod +x raw.py
 D="$PWD"; PY="$(command -v python3)"; mkdir -p q; n=0
 open -a Terminal "$D/server.command"
@@ -15,24 +16,37 @@ osa 'tell application "Terminal" to get {id, name} of windows'
 mark() { echo "-- $1" | tee -a one.log >> two.log; echo "-- $1"; }
 front() { lsappinfo info -only name "$(lsappinfo front)"; }
 T="tell application \"Terminal\" to do script"; AT="in tab 1 of window id $W1"
-mark "do script abc -> one"; osa "$T \"abc\" $AT"; sleep 1
-mark "do script empty"; osa "$T \"\" $AT"; sleep 1
-mark "do script chinese"; osa "$T \"中文\" $AT"; sleep 1
-mark "do script escape [A"; osa "$T ((ASCII character 27) & \"[A\") $AT"; sleep 1
-mark "do script return"; osa "$T return $AT"; sleep 1
-mark "post, Terminal in background, one raised"; osa "tell application \"Terminal\" to set index of window id $W1 to 1"; open -a Finder; sleep 1; front; ./post $P text "bg"; ./post $P key 36; sleep 1
-mark "post, activated, one first"; osa "tell application \"Terminal\"
-set selected of tab 1 of window id $W1 to true
-set index of window id $W1 to 1
-activate
-end tell"; sleep 1; front
-for k in "text a" "text 中文😀" "key 36" "key 126" "key 53" "key 48" "key 51" "key 8 0x40000" "key 48 0x20000" "key 115" "key 117"; do echo "  $k" >> one.log; ./post $P $k; sleep 0.2; done
-mark "fast text, 40 keys"; for i in $(seq 40); do ./post $P text "$((i%10))"; done; sleep 1
-mark "long text in one event"; ./post $P text "the quick brown fox jumps over the lazy dog"; sleep 1
-mark "two first, at once and a second later"; osa "tell application \"Terminal\" to set index of window id $W2 to 1"; ./post $P text "now"; sleep 1; ./post $P text "later"; sleep 1
+front
+open -a Finder; sleep 1; front; ./term list $P
+mark "raise one in the background by accessibility, then type at once"; ./term raise $P $W1; ./post $P text "one1"; sleep 0.5; front
+mark "raise two, type at once"; ./term raise $P $W2; ./post $P text "two1"; sleep 0.5; front
+mark "minimized"; osa "tell application \"Terminal\" to set miniaturized of window id $W1 to true"; sleep 1; ./term list $P; ./term raise $P $W1; ./post $P text "min"; sleep 1; ./ax $P
+osa "tell application \"Terminal\" to set miniaturized of window id $W1 to false"; sleep 1
+mark "hidden app"; osa 'tell application "System Events" to get name of first process' >/dev/null; ./term raise $P $W1
+mark "pinyin on"; ./term source com.apple.inputmethod.SCIM; ./term source com.apple.inputmethod.SCIM.ITABC; sleep 1
+./post $P text "a"; sleep 0.3; ./post $P text "ls -la"; sleep 0.3; ./post $P text "中文"; sleep 0.3; ./post $P key 36; sleep 0.3; ./post $P key 126; ./post $P key 8 0x40000; sleep 1
+mark "pinyin on, no-op key code 255"; sed 's/CGKeyCode code = 0/CGKeyCode code = 255/' post.c > post2.c; clang -o post2 post2.c -framework ApplicationServices; ./post2 $P text "b"; sleep 0.3; ./post2 $P text "pwd"; sleep 0.3; ./post2 $P key 36; sleep 1
+./term source com.apple.keylayout.ABC; sleep 0.5; ./post $P text "c"; sleep 1
+screencapture -x screen.png
 echo "== one"; cat one.log; echo "== two"; cat two.log
-echo "== contents"; osa "tell application \"Terminal\" to return contents of tab 1 of window id $W1" | tail -6
-echo "== size"; osa "tell application \"Terminal\" to return {number of rows, number of columns, busy, processes} of tab 1 of window id $W1"
-echo "== ax, Terminal active"; ./ax $P; open -a Finder; sleep 1; echo "== ax, in background"; ./ax $P
-osa "tell application \"Terminal\" to do script \"printf '\\\\\\\\033[2J\\\\\\\\033[5;10Hhere'; sleep 100\""; sleep 2; echo "== ax, cursor at row 5 column 14"; ./ax $P
-screencapture -x screen.png; touch q/stop
+printf 'printf "\\033[2J\\033[5;10Hhere"; sleep 100\n' > pos.sh
+W3=$(osa "tell application \"Terminal\"
+do script \"cd $D; bash pos.sh\"
+delay 2
+return id of front window
+end tell"); echo "== cursor at row 5 column 14 in $W3"; ./ax $P
+cat > alt.sh <<'X'
+seq 60; printf '\033[?1049h\033[2J\033[1;1Htop\033[30;1Hbottom\033[3;4H'; sleep 100
+X
+W4=$(osa "tell application \"Terminal\"
+do script \"cd $D; bash alt.sh\"
+delay 2
+return id of front window
+end tell"); echo "== alternate screen in $W4, cursor row 3 column 4"; ./ax $P
+echo 'for i in $(seq 40); do printf "%0200d\n" $i; done; sleep 100' > wrap.sh
+W5=$(osa "tell application \"Terminal\"
+do script \"cd $D; bash wrap.sh\"
+delay 2
+return id of front window
+end tell"); echo "== wrapped lines in $W5"; ./ax $P
+touch q/stop
