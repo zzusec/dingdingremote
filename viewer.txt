@@ -1,38 +1,38 @@
-[2m2027-01-01T21:24:28.215820Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m connecting to 127.0.0.1:9001
+[2m2027-01-02T07:44:13.824218Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m connecting to 127.0.0.1:9001
 REMOTECRAFT_PATH direct 127.0.0.1:9001
-[2m2027-01-01T21:24:28.263671Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m video config: 1280x768 @ 30fps codec=H264
-[2m2027-01-01T21:24:28.263671Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=0 event=connected stage=Handshake ms=51
-[2m2027-01-01T21:24:28.297851Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m AI super-resolution ready (2x ESPCN, 3060 params, mode=Auto)
+[2m2027-01-02T07:44:13.859375Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m video config: 1280x768 @ 30fps codec=H264
+[2m2027-01-02T07:44:13.860351Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1124171165 epoch=0 event=connected stage=Handshake ms=36
+[2m2027-01-02T07:44:13.886718Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m AI super-resolution ready (2x ESPCN, 3060 params, mode=Auto)
 REMOTECRAFT_EVENT connected
 REMOTECRAFT_CONFIG 1280 768 30
 REMOTECRAFT_DISPLAYS {"displays":[{"height":768,"id":65536,"is_builtin":true,"is_primary":true,"logical_height":768.0,"logical_width":1280.0,"name":"Windows Display","width":1280,"x":0.0,"y":0.0}],"epoch":0,"selected_display":65536}
-[2m2027-01-01T21:24:28.298828Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m entering render loop
-[2m2027-01-01T21:24:28.304687Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m end-to-end frame encryption active (X25519 + ChaCha20-Poly1305)
+[2m2027-01-02T07:44:13.886718Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m entering render loop
+[2m2027-01-02T07:44:13.887695Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m end-to-end frame encryption active (X25519 + ChaCha20-Poly1305)
 REMOTECRAFT_COLLAB {"self_id":1,"controller_id":1,"participants":[{"id":1,"name":"??? #1","role":"controller","color_rgb":[59,130,246]}]}
 REMOTECRAFT_PERMISSIONS {"view_only":true,"keyboard_input":false,"mouse_input":false,"file_transfer":false,"clipboard":false,"audio":true,"power_control":false,"terminal_access":false,"recording":true,"gesture_input":false}
 REMOTECRAFT_HOST_STATE {"screen_locked":false,"display_asleep":false,"lock_confirmed":false}
-[2m2027-01-01T21:24:28.653320Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:64973"]
-[2m2027-01-01T21:24:28.734375Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m received TCP video config: codec=H264 SPS=18 PPS=4 AV1C=0 hdr=false svc=false
+[2m2027-01-02T07:44:14.250976Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:49854"]
+[2m2027-01-02T07:44:14.276367Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m received TCP video config: codec=H264 SPS=18 PPS=4 AV1C=0 hdr=false svc=false
 REMOTECRAFT_CONFIG 1280 768 30
-[2m2027-01-01T21:24:28.737304Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=0 event=progress stage=Video ms=557
-[2m2027-01-01T21:24:28.809570Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=0 event=progress stage=Decodable ms=636
-REMOTECRAFT_STATS {"adaptation_reason":null,"audio_codec":null,"bitrate_bps":421116,"bytes_received":28842,"codec":"h264","e2ee":true,"fec":[0,0],"fps":0.0,"frames_received":3,"hdr":false,"jitter_ms":0,"loss_rate":null,"network_type":"loopback","present_interval_ms":null,"presented_frames":4,"received_fps":5.475298828121792,"rtt_ms":8,"stage_ms":null,"super_res":false,"target_bitrate":4000000,"video_presented_frames":0}
-[2m2027-01-01T21:24:29.002929Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P received host answer candidates=[172.30.0.2:51374]
-[2m2027-01-01T21:24:29.002929Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P path 172.30.0.2:51374 (0 ms)
-[2m2027-01-01T21:24:29.007812Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=0 event=superseded stage=Decodable ms=852
-[2m2027-01-01T21:24:29.007812Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=1 event=path stage=Handshake ms=0
-[2m2027-01-01T21:24:29.063476Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=1 event=progress stage=Video ms=59
-[2m2027-01-01T21:24:29.064453Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=1 event=progress stage=Decodable ms=60
-REMOTECRAFT_STATS {"adaptation_reason":null,"audio_codec":null,"bitrate_bps":1753370,"bytes_received":138572,"codec":"h264","e2ee":true,"fec":[0,0],"fps":0.0,"frames_received":23,"hdr":false,"jitter_ms":2,"loss_rate":null,"network_type":"loopback","present_interval_ms":null,"presented_frames":4,"received_fps":39.94737333037456,"rtt_ms":1,"stage_ms":null,"super_res":false,"target_bitrate":4000000,"video_presented_frames":0}
-REMOTECRAFT_STATS {"adaptation_reason":null,"audio_codec":null,"bitrate_bps":400352,"bytes_received":163780,"codec":"h264","e2ee":true,"fec":[0,0],"fps":0.0,"frames_received":41,"hdr":false,"jitter_ms":1,"loss_rate":0.0,"network_type":"loopback","present_interval_ms":null,"presented_frames":4,"received_fps":35.73439340073105,"rtt_ms":1,"stage_ms":null,"super_res":false,"target_bitrate":4000000,"video_presented_frames":0}
-[2m2027-01-01T21:24:30.099609Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=1 event=progress stage=Decoded ms=1196
-[2m2027-01-01T21:24:31.857421Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m direct UDP P2P endpoint 172.30.0.2:51374 failed video verification; keeping relay/tunnel
-[2m2027-01-01T21:24:31.857421Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=1 event=superseded stage=Decoded ms=3080
-[2m2027-01-01T21:24:31.857421Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1737755443 epoch=0 event=path stage=Handshake ms=0
-[2m2027-01-01T21:24:36.802734Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:59931"]
-[2m2027-01-01T21:24:41.593750Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
-[2m2027-01-01T21:24:56.314453Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:57068"]
-[2m2027-01-01T21:25:01.133789Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
-[2m2027-01-01T21:25:30.240234Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:57092"]
-[2m2027-01-01T21:25:34.926757Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
+[2m2027-01-02T07:44:14.278320Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1124171165 epoch=0 event=progress stage=Video ms=465
+[2m2027-01-02T07:44:14.345703Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1124171165 epoch=0 event=progress stage=Decodable ms=536
+REMOTECRAFT_STATS {"adaptation_reason":null,"audio_codec":null,"bitrate_bps":782016,"bytes_received":49149,"codec":"h264","e2ee":true,"fec":[0,0],"fps":0.0,"frames_received":4,"hdr":false,"jitter_ms":2,"loss_rate":null,"network_type":"loopback","present_interval_ms":null,"presented_frames":3,"received_fps":7.9555618227703695,"rtt_ms":1,"stage_ms":null,"super_res":false,"target_bitrate":4000000,"video_presented_frames":0}
+[2m2027-01-02T07:44:14.599609Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P received host answer candidates=[172.30.0.2:64593]
+[2m2027-01-02T07:44:14.599609Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P path 172.30.0.2:64593 (0 ms)
+[2m2027-01-02T07:44:14.602539Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1124171165 epoch=0 event=superseded stage=Decodable ms=813
+[2m2027-01-02T07:44:14.602539Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1124171165 epoch=1 event=path stage=Handshake ms=0
+[2m2027-01-02T07:44:14.637695Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1124171165 epoch=1 event=progress stage=Video ms=35
+[2m2027-01-02T07:44:14.637695Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1124171165 epoch=1 event=progress stage=Decodable ms=35
+REMOTECRAFT_STATS {"adaptation_reason":null,"audio_codec":null,"bitrate_bps":3547547,"bytes_received":271108,"codec":"h264","e2ee":true,"fec":[0,0],"fps":0.0,"frames_received":25,"hdr":false,"jitter_ms":1,"loss_rate":null,"network_type":"loopback","present_interval_ms":null,"presented_frames":3,"received_fps":41.95509127030427,"rtt_ms":1,"stage_ms":null,"super_res":false,"target_bitrate":4000000,"video_presented_frames":0}
+[2m2027-01-02T07:44:15.098632Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1124171165 epoch=1 event=progress stage=Decoded ms=534
+[2m2027-01-02T07:44:15.111328Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1124171165 epoch=1 event=progress stage=Presented ms=549
+REMOTECRAFT_EVENT first_frame
+[2m2027-01-02T07:44:15.113281Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m direct UDP P2P media & fast-input verified & active ? 172.30.0.2:64593 (lan=true)
+REMOTECRAFT_STATS {"adaptation_reason":null,"audio_codec":null,"bitrate_bps":2228020,"bytes_received":410849,"codec":"h264","e2ee":true,"fec":[0,0],"fps":7.971964196314401,"frames_received":44,"hdr":false,"jitter_ms":4,"loss_rate":0.0,"network_type":"loopback","present_interval_ms":null,"presented_frames":7,"received_fps":37.8668299324934,"rtt_ms":1,"stage_ms":{"capture_ms":{"p50":8.08,"p95":14.39},"capture_p50":8.08,"decode_ms":{"p50":7.6,"p95":9.37},"decode_p50":7.6,"encode_ms":{"p50":12.6,"p95":21.61},"encode_p50":12.6,"pipeline_ms":{"p50":35.21,"p95":38.87},"pipeline_p50":35.21,"pipeline_p95":38.87,"present_ms":{"p50":1.76,"p95":2.99},"present_p50":1.76,"queue_ms":{"p50":0.0,"p95":1.68},"queue_p50":0.0},"super_res":false,"target_bitrate":4000000,"video_presented_frames":4}
+REMOTECRAFT_STATS {"adaptation_reason":null,"audio_codec":null,"bitrate_bps":1595259,"bytes_received":511340,"codec":"h264","e2ee":true,"fec":[0,0],"fps":11.9059808504204,"frames_received":50,"hdr":false,"jitter_ms":4,"loss_rate":0.0,"network_type":"loopback","present_interval_ms":{"max":428.1,"p50":35.62,"p95":428.1,"samples":9,"sigma":123.73},"presented_frames":13,"received_fps":11.9059808504204,"rtt_ms":1,"stage_ms":{"capture_ms":{"p50":9.61,"p95":14.39},"capture_p50":9.61,"decode_ms":{"p50":7.6,"p95":9.37},"decode_p50":7.6,"encode_ms":{"p50":12.6,"p95":402.86},"encode_p50":12.6,"pipeline_ms":{"p50":34.94,"p95":425.38},"pipeline_p50":34.94,"pipeline_p95":425.38,"present_ms":{"p50":2.62,"p95":3.61},"present_p50":2.62,"queue_ms":{"p50":0.04,"p95":5.34},"queue_p50":0.04},"super_res":false,"target_bitrate":4000000,"video_presented_frames":10}
+REMOTECRAFT_STATS {"adaptation_reason":null,"audio_codec":null,"bitrate_bps":2256277,"bytes_received":653660,"codec":"h264","e2ee":true,"fec":[8,1],"fps":27.743714661443448,"frames_received":64,"hdr":false,"jitter_ms":2,"loss_rate":0.0,"network_type":"loopback","present_interval_ms":{"max":428.1,"p50":35.62,"p95":43.02,"samples":23,"sigma":80.23},"presented_frames":27,"received_fps":27.743714661443448,"rtt_ms":1,"stage_ms":{"capture_ms":{"p50":9.08,"p95":12.94},"capture_p50":9.08,"decode_ms":{"p50":7.57,"p95":9.37},"decode_p50":7.57,"encode_ms":{"p50":9.08,"p95":21.61},"encode_p50":9.08,"pipeline_ms":{"p50":29.06,"p95":38.87},"pipeline_p50":29.06,"pipeline_p95":38.87,"present_ms":{"p50":2.62,"p95":3.72},"present_p50":2.62,"queue_ms":{"p50":0.0,"p95":1.79},"queue_p50":0.0},"super_res":false,"target_bitrate":4000000,"video_presented_frames":24}
+REMOTECRAFT_RESULT frames=30 nonzero=30 unique=30 renderer=metal cpu_readbacks=30 audio_frames=0
+REMOTECRAFT_EVENT disconnected
+[2m2027-01-02T07:44:17.385742Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m window closed, submitted 30 frames, presented 30 frames
+[2m2027-01-02T07:44:17.443359Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=1124171165 epoch=2 event=path stage=Handshake ms=0
 

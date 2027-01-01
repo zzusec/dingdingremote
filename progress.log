@@ -2,10 +2,10 @@
 3 min:  |  | 
 6 min: Booting from Hard Disk... |  | 
 offline: 172.17.0.2
-8 min: Booting from Hard Disk... | runtime update: 0 | 
-9 min: Booting from Hard Disk... | runtime update: 0 | logon Fri 01/01/2027 13:23:25.70 Docker
-9 min: Booting from Hard Disk... | ok    C runtime update | logon Fri 01/01/2027 13:23:25.70 Docker
-10 min: Booting from Hard Disk... | enlarged 640x400 to 1280x800  -> 400 | logon Fri 01/01/2027 13:23:25.70 Docker
-10 min: Booting from Hard Disk... | ok    rc-host keeps running | logon Fri 01/01/2027 13:23:25.70 Docker
-12 min: Booting from Hard Disk... | ok    service: remove | logon Fri 01/01/2027 13:23:25.70 Docker
-12 min: Booting from Hard Disk... | ok    main window opens | logon Fri 01/01/2027 13:23:25.70 Docker
+9 min: Booting from Hard Disk... | Windows is installed | 
+9 min: Booting from Hard Disk... | runtime update: 0 | 
+10 min: Booting from Hard Disk... | runtime update: 0 | logon Fri 01/01/2027 23:43:06.78 Docker
+10 min: Booting from Hard Disk... | ok    C runtime update | logon Fri 01/01/2027 23:43:06.78 Docker
+11 min: Booting from Hard Disk... | ok    rc-viewer starts | logon Fri 01/01/2027 23:43:06.78 Docker
+11 min: Booting from Hard Disk... | ok    rc-host keeps running | logon Fri 01/01/2027 23:43:06.78 Docker
+11 min: Booting from Hard Disk... | ok    main window opens | logon Fri 01/01/2027 23:43:06.78 Docker
