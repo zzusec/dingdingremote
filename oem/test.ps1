@@ -1,4 +1,9 @@
 # Runs inside Windows 7. PowerShell 2.0.
+# Started at the first logon already, it is ended here by the restart. See install.bat.
+Start-Sleep 30
+if (Test-Path C:\OEM\started.txt) { exit }
+Set-Content C:\OEM\started.txt 'started'
+trap { Say "FAIL  the test itself: $_ $($_.InvocationInfo.PositionMessage)"; continue }
 $share = '\\host.lan\Data'
 $log = 'C:\OEM\result.txt'
 $app = Join-Path $env:LOCALAPPDATA 'Programs\DDRemote'
