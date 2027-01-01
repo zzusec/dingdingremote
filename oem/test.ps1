@@ -65,14 +65,39 @@ if ($hardware.Text -match 'unexpected argument') { Say 'skip  hardware details: 
   Say $hardware.Text.Trim()
 }
 
+$code = @"
+using System; using System.Runtime.InteropServices;
+public class G {
+ [DllImport("gdi32.dll")] public static extern IntPtr CreateCompatibleDC(IntPtr h);
+ [DllImport("gdi32.dll")] public static extern IntPtr CreateBitmap(int w,int h,uint p,uint b,IntPtr d);
+ [DllImport("gdi32.dll")] public static extern IntPtr SelectObject(IntPtr h,IntPtr o);
+ [DllImport("gdi32.dll")] public static extern bool DeleteDC(IntPtr h);
+ [DllImport("gdi32.dll")] public static extern bool DeleteObject(IntPtr h);
+ [DllImport("gdi32.dll")] public static extern int SetStretchBltMode(IntPtr h,int m);
+ [DllImport("gdi32.dll")] public static extern int StretchDIBits(IntPtr h,int x,int y,int w,int hh,int sx,int sy,int sw,int sh,byte[] b,int[] i,uint u,uint r);
+ public static int T(int sw,int sh,int dw,int dh){
+  IntPtr dc=CreateCompatibleDC(IntPtr.Zero); IntPtr bm=CreateBitmap(1400,1000,1,32,IntPtr.Zero); SelectObject(dc,bm); SetStretchBltMode(dc,3);
+  int[] bi={40,sw,-sh,1|(32<<16),0,sw*sh*4,0,0,0,0,0};
+  int r=StretchDIBits(dc,0,0,dw,dh,0,0,sw,sh,new byte[sw*sh*4],bi,0,0x00CC0020); DeleteDC(dc); DeleteObject(bm); return r; }
+}
+"@
+Add-Type -TypeDefinition $code
+Say ("same size 1280x768            -> " + [G]::T(1280,768,1280,768))
+Say ("shrunk 1280x768 to 985x591    -> " + [G]::T(1280,768,985,591))
+Say ("enlarged 640x400 to 1280x800  -> " + [G]::T(640,400,1280,800))
+
 # The real screen, captured, encoded, sent and shown on this computer.
 $server = Start-Process "$app\rc-host.exe" '--bind 127.0.0.1:9001 --h264' -PassThru -NoNewWindow -RedirectStandardOutput C:\OEM\host.log -RedirectStandardError C:\OEM\host-error.log
 Start-Sleep 5
 Check 'rc-host keeps running' ($server -and -not $server.HasExited)
+# Something has to move, or there are no new pictures to count.
+$moving = Start-Process "$env:SystemRoot\System32\cmd.exe" '/c for /l %i in (1,1,100000) do @(echo %i %random% %random% & ping -n 1 127.0.0.1 >nul)' -PassThru
 $viewer = Run "$app\rc-viewer.exe" '127.0.0.1:9001 --max-frames 30 --timeout 60 --input false --clipboard false --files false' 120
 Check 'remote control on this computer, 30 frames' ($viewer.Code -eq 0) (Tail $viewer)
 if ($viewer.Code -ne 0) { Say ((Get-Content C:\OEM\host.log, C:\OEM\host-error.log -ErrorAction SilentlyContinue | Select-Object -Last 25) -join "`r`n") }
 $server | Stop-Process -Force -ErrorAction SilentlyContinue
+if ($moving) { taskkill /F /T /PID $moving.Id 2>&1 | Out-Null }
+Set-Content "$share\viewer.txt" $viewer.Text
 
 $state = "$env:USERPROFILE\.remotecraft"
 $null = New-Item $state -ItemType Directory -Force
