@@ -1,0 +1,111 @@
+-- sequences in one event
+  ./post3 1316 %1b[H
+717.335 b'\x1b[H'
+  ./post3 1316 %1b[5~
+  ./post3 1316 %1bOA
+718.051 b'\x1bOA'
+  ./post3 1316 a%0ab
+718.418 b'a\nb'
+  ./post3 1316 a%0db
+  ./post3 1316 %1b[200~x%0dy%1b[201~
+719.123 b'\x1b[200~x\ry\x1b[201~'
+  ./post3 1316 %03
+719.483 b'\r'
+  ./post3 1316 %0a
+  ./post3 1316 %09
+720.233 b'\t'
+-- keys
+  ./post 1316 key 115 0x20000
+720.584 b'\x1b[H'
+  ./post 1316 key 119 0x20000
+720.983 b'\x1b[F'
+  ./post 1316 key 116 0x20000
+721.390 b'\x1b[5~'
+  ./post 1316 key 121 0x20000
+721.711 b'\x1b[6~'
+  ./post 1316 key 38 0x40000
+722.100 b'\n'
+  ./post 1316 key 115 0x820000
+722.500 b'\x1b[H'
+  ctrl a
+722.901 b'\x01'
+  ctrl b
+723.234 b'\x02'
+  ctrl d
+723.513 b'\x04'
+  ctrl e
+723.855 b'\x05'
+  ctrl f
+724.129 b'\x06'
+  ctrl g
+724.458 b'\x07'
+  ctrl h
+724.780 b'\x08'
+  ctrl i
+724.991 b'\t'
+  ctrl k
+725.300 b'\x0b'
+  ctrl l
+725.544 b'\x0c'
+  ctrl m
+725.877 b'\r'
+  ctrl n
+726.172 b'\x0e'
+  ctrl o
+726.468 b'\x0f'
+  ctrl p
+726.779 b'\x10'
+  ctrl q
+727.026 b'\x11'
+  ctrl r
+727.334 b'\x12'
+  ctrl s
+727.555 b'\x13'
+  ctrl t
+727.802 b'\x14'
+  ctrl u
+728.130 b'\x15'
+  ctrl v
+728.413 b'\x16'
+  ctrl w
+728.734 b'\x17'
+  ctrl x
+729.001 b'\x18'
+  ctrl y
+729.312 b'\x19'
+  ctrl z
+729.585 b'\x1a'
+  ctrl [
+729.888 b'\x1b'
+  ctrl back
+730.139 b'\x1c'
+  ctrl ]
+730.460 b'\x1d'
+  ctrl 6
+  ctrl -
+731.042 b'\x1f'
+  ctrl space
+731.395 b'\x00'
+-- pinyin on and Terminal active
+  ./post 1316 text a
+734.083 b'a'
+  ./post 1316 text b
+734.443 b'b'
+  ./post 1316 text ls
+734.883 b'ls'
+  ./post 1316 text 中
+735.209 b'\xe4\xb8\xad'
+  ./post 1316 key 36
+735.572 b'\r'
+  ./post3 1316 %1b[A
+  ./post3 1316 z
+736.266 b'z'
+-- fast, one process per key without waiting
+737.725 b'a'
+737.867 b'd'
+737.958 b'f'
+738.008 b'g'
+738.061 b'h'
+738.206 b'l'
+738.250 b'm'
+738.322 b'o'
