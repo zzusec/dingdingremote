@@ -1,0 +1,33 @@
+[2J[H[38;5;75m── Terminal.app #38 · 1 (/dev/ttys002) ──[0m
+
+hello
+line two你好yy40pggA end:set nu
+:wq
+head -3 t.txt
+
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+-- INSERT --
+[32mterm.app>[0m echo tab
+echo again
+exec true
+x

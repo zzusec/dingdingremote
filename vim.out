@@ -1,0 +1,31 @@
+[2J[H[38;5;75m── Terminal.app #38 · 1 (/dev/ttys002) ──[0m
+
+second
+$
+[32mterm.app>[0m vim -u NONE -N t.txt
+[2K~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+"t.txt" [New]
+[32mterm.app>[0m ihello 你好
+line two[2K~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+~                                                                                                                       
+-- INSERT --
+[32mterm.app>[0m line two你好yy40pggA end:set nu

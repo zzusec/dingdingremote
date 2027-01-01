@@ -1,0 +1,127 @@
+26.7.3
+w1=36 w2=38 pid=1304
+"LSDisplayName"="Finder"
+== shell
+termapp:38:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | -bash
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:49:43.703002Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 36 is not reachable by accessibility, using AppleScript
+"" first output Some(36.405958ms) bytes 104
+Ok(())
+"echo hello %e4%b8%ad%e6%96%87 %f0%9f%98%80%0d" first output Some(56µs) bytes 81
+Ok(())
+"printf 'a%5ctb%5cn'%0d" first output Some(34.167µs) bytes 116
+Ok(())
+"sleep 20%0d" first output Some(52.416µs) bytes 45
+Ok(())
+"%03" first output Some(21.058542ms) bytes 50
+Ok(())
+"ls /us%09%0d" first output Some(108.166µs) bytes 80
+Ok(())
+"seq 120%0d" first output Some(35.834µs) bytes 9
+Ok(())
+"echo one two%1b[D%1b[DZZ%0d" first output Some(68.416µs) bytes 20
+"@size 100 40" first output None bytes 0
+Ok(())
+"echo wide%0d" first output Some(81.792µs) bytes 11
+"@size 120 30" first output None bytes 0
+Ok(())
+"clear%0d" first output Some(28.5µs) bytes 7
+Ok(())
+"echo cleared%0d" first output Some(37.792µs) bytes 65
+"LSDisplayName"="Finder"
+== vim
+termapp:38:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | -bash
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:49:51.967444Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 38 is not reachable by accessibility, using AppleScript
+"" first output Some(40.913958ms) bytes 105
+Ok(())
+"vim -u NONE -N t.txt%0d" first output Some(49.311291ms) bytes 1403
+Ok(())
+"ihello %e4%bd%a0%e5%a5%bd%0dline two%1b" first output Some(163.125µs) bytes 1417
+Ok(())
+"yy40p" first output Some(30.166µs) bytes 5
+Ok(())
+"gg" first output Some(81.273541ms) bytes 2
+Ok(())
+"A end%1b" first output Some(52µs) bytes 5
+Ok(())
+"%06" first output None bytes 0
+Ok(())
+":set nu%0d" first output Some(31.042µs) bytes 9
+termapp:38:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:49:58.991198Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 38 is not reachable by accessibility, using AppleScript
+"" first output Some(18.479708ms) bytes 3324
+Ok(())
+":wq%0d" first output Some(73.334541ms) bytes 5
+Ok(())
+"head -3 t.txt%0d" first output Some(32.209µs) bytes 15
+head: t.txt: No such file or directory
+== keys
+termapp:42:1:/dev/ttys003 | Terminal.app · Terminal (ttys003) | Python
+termapp:38:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:50:05.956462Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 42 is not reachable by accessibility, using AppleScript
+"" first output Some(40.691708ms) bytes 108
+"%1b[H" first output Some(76.417µs) bytes 2
+"%1b[F" first output Some(132.002916ms) bytes 2
+"%1b[5~" first output Some(44.625µs) bytes 3
+"%1b[6~" first output Some(62.292µs) bytes 3
+"%1b[3~" first output Some(119.105625ms) bytes 3
+"%1b[Z" first output Some(47.917µs) bytes 2
+"%01%05%1a%1c" first output None bytes 0
+"%1f" first output None bytes 0
+"%00" first output None bytes 0
+"%7f" first output Some(9.81475ms) bytes 3
+"%09" first output None bytes 0
+"%1b" first output None bytes 0
+"%1bb" first output Some(35.625µs) bytes 1
+"a%0ab" first output Some(146.907667ms) bytes 3
+"%1b[1;5C" first output Some(4.194042ms) bytes 58
+"%1bOP" first output Some(53.959µs) bytes 2
+"%1b[15~" first output Some(54.542µs) bytes 4
+211.949 b'[H[F[5~[6~[3~[ba\r'
+== paste
+termapp:43:1:/dev/ttys004 | Terminal.app · Terminal (ttys004) | cat
+termapp:42:1:/dev/ttys003 | Terminal.app · Terminal (ttys003) | Python
+termapp:38:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+[2m2027-01-01T11:50:16.086045Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 43 is not reachable by accessibility, using AppleScript
+"" first output Some(44.08075ms) bytes 94
+Ok(())
+"line 001 中文 abcdefghijklmnop%0dline 002 中文 abcdefghijklmnop%0dline 003 中文 abcdefghijklmnop%0dline 004 中文 abcdefghijklmnop%0dline 005 中文 abcdefghijklmnop%0dline 006 中文 abcdefghijklmnop%0dline 007 中文 abcdefghijklmnop%0dline 008 中文 abcdefghijklmnop%0dline 009 中文 abcdefghijklmnop%0dline 010 中文 abcdefghijklmnop%0dline 011 中文 abcdefghijklmnop%0dline 012 中文 abcdefghijklmnop%0dline 013 中文 abcdefghijklmnop%0dline 014 中文 abcdefghijklmnop%0dline 015 中文 abcdefghijklmnop%0dline 016 中文 abcdefghijklmnop%0dline 017 中文 abcdefghijklmnop%0dline 018 中文 abcdefghijklmnop%0dline 019 中文 abcdefghijklmnop%0dline 020 中文 abcdefghijklmnop%0dline 021 中文 abcdefghijklmnop%0dline 022 中文 abcdefghijklmnop%0dline 023 中文 abcdefghijklmnop%0dline 024 中文 abcdefghijklmnop%0dline 025 中文 abcdefghijklmnop%0dline 026 中文 abcdefghijklmnop%0dline 027 中文 abcdefghijklmnop%0dline 028 中文 abcdefghijklmnop%0dline 029 中文 abcdefghijklmnop%0dline 030 中文 abcdefghijklmnop%0dline 031 中文 abcdefghijklmnop%0dline 032 中文 abcdefghijklmnop%0dline 033 中文 abcdefghijklmnop%0dline 034 中文 abcdefghijklmnop%0dline 035 中文 abcdefghijklmnop%0dline 036 中文 abcdefghijklmnop%0dline 037 中文 abcdefghijklmnop%0dline 038 中文 abcdefghijklmnop%0dline 039 中文 abcdefghijklmnop%0dline 040 中文 abcdefghijklmnop%0dline 041 中文 abcdefghijklmnop%0dline 042 中文 abcdefghijklmnop%0dline 043 中文 abcdefghijklmnop%0dline 044 中文 abcdefghijklmnop%0dline 045 中文 abcdefghijklmnop%0dline 046 中文 abcdefghijklmnop%0dline 047 中文 abcdefghijklmnop%0dline 048 中文 abcdefghijklmnop%0dline 049 中文 abcdefghijklmnop%0dline 050 中文 abcdefghijklmnop%0dline 051 中文 abcdefghijklmnop%0dline 052 中文 abcdefghijklmnop%0dline 053 中文 abcdefghijklmnop%0dline 054 中文 abcdefghijklmnop%0dline 055 中文 abcdefghijklmnop%0dline 056 中文 abcdefghijklmnop%0dline 057 中文 abcdefghijklmnop%0dline 058 中文 abcdefghijklmnop%0dline 059 中文 abcdefghijklmnop%0dline 060 中文 abcdefghijklmnop%0dline 061 中文 abcdefghijklmnop%0dline 062 中文 abcdefghijklmnop%0dline 063 中文 abcdefghijklmnop%0dline 064 中文 abcdefghijklmnop%0dline 065 中文 abcdefghijklmnop%0dline 066 中文 abcdefghijklmnop%0dline 067 中文 abcdefghijklmnop%0dline 068 中文 abcdefghijklmnop%0dline 069 中文 abcdefghijklmnop%0dline 070 中文 abcdefghijklmnop%0dline 071 中文 abcdefghijklmnop%0dline 072 中文 abcdefghijklmnop%0dline 073 中文 abcdefghijklmnop%0dline 074 中文 abcdefghijklmnop%0dline 075 中文 abcdefghijklmnop%0dline 076 中文 abcdefghijklmnop%0dline 077 中文 abcdefghijklmnop%0dline 078 中文 abcdefghijklmnop%0dline 079 中文 abcdefghijklmnop%0dline 080 中文 abcdefghijklmnop%0dline 081 中文 abcdefghijklmnop%0dline 082 中文 abcdefghijklmnop%0dline 083 中文 abcdefghijklmnop%0dline 084 中文 abcdefghijklmnop%0dline 085 中文 abcdefghijklmnop%0dline 086 中文 abcdefghijklmnop%0dline 087 中文 abcdefghijklmnop%0dline 088 中文 abcdefghijklmnop%0dline 089 中文 abcdefghijklmnop%0dline 090 中文 abcdefghijklmnop%0dline 091 中文 abcdefghijklmnop%0dline 092 中文 abcdefghijklmnop%0dline 093 中文 abcdefghijklmnop%0dline 094 中文 abcdefghijklmnop%0dline 095 中文 abcdefghijklmnop%0dline 096 中文 abcdefghijklmnop%0dline 097 中文 abcdefghijklmnop%0dline 098 中文 abcdefghijklmnop%0dline 099 中文 abcdefghijklmnop%0dline 100 中文 abcdefghijklmnop%0dline 101 中文 abcdefghijklmnop%0dline 102 中文 abcdefghijklmnop%0dline 103 中文 abcdefghijklmnop%0dline 104 中文 abcdefghijklmnop%0dline 105 中文 abcdefghijklmnop%0dline 106 中文 abcdefghijklmnop%0dline 107 中文 abcdefghijklmnop%0dline 108 中文 abcdefghijklmnop%0dline 109 中文 abcdefghijklmnop%0dline 110 中文 abcdefghijklmnop%0dline 111 中文 abcdefghijklmnop%0dline 112 中文 abcdefghijklmnop%0dline 113 中文 abcdefghijklmnop%0dline 114 中文 abcdefghijklmnop%0dline 115 中文 abcdefghijklmnop%0dline 116 中文 abcdefghijklmnop%0dline 117 中文 abcdefghijklmnop%0dline 118 中文 abcdefghijklmnop%0dline 119 中文 abcdefghijklmnop%0dline 120 中文 abcdefghijklmnop%0d" first output Some(8.942708ms) bytes 1020
+Ok(())
+"%03" first output Some(83.311458ms) bytes 986
+      59 pasted.log
+1,120c1,59
+< line 001 中文 abcdefghijklmnop
+< line 002 中文 abcdefghijklmnop
+< line 003 中文 abcdefghijklmnop
+< line 004 中文 abcdefghijklmnop
+compared
+== hidden tab, switched away, closed
+termapp:46:1:/dev/ttys005 | Terminal.app · Terminal (ttys005) | -bash
+termapp:43:1:/dev/ttys004 | Terminal.app · Terminal (ttys004) | cat
+termapp:42:1:/dev/ttys003 | Terminal.app · Terminal (ttys003) | Python
+termapp:36:1:/dev/ttys001 | Terminal.app · Terminal (ttys001) | -bash
+termapp:33:1:/dev/ttys000 | Terminal.app · server.command (ttys000) | osascript
+termapp:38:1:/dev/ttys002 | Terminal.app · Terminal (ttys002) | vim
+[2m2027-01-01T11:50:30.574753Z[0m [32m INFO[0m [2me2e::terminal[0m[2m:[0m Terminal window 38 is not reachable by accessibility, using AppleScript
+"" first output Some(48.00325ms) bytes 2734
+Ok(())
+"echo tab%0d" first output Some(233.619375ms) bytes 10
+"@sh osascript -e 'tell application \"Terminal\" to set index of window id 46 to 1'" first output None bytes 0
+Ok(())
+"echo again%0d" first output Some(56.792µs) bytes 12
+Ok(())
+"exec true%0d" first output Some(93.375µs) bytes 11
+"@sh osascript -e 'tell application \"Terminal\" to close window id 38'" first output None bytes 0
+"@sh sleep 4" first output None bytes 0
+Ok(())
+"x" first output Some(83.75µs) bytes 1
+"LSDisplayName"="Finder"
