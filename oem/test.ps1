@@ -66,11 +66,12 @@ if ($hardware.Text -match 'unexpected argument') { Say 'skip  hardware details: 
 }
 
 # The real screen, captured, encoded, sent and shown on this computer.
-$server = Start-Process "$app\rc-host.exe" '--bind 127.0.0.1:9001 --h264' -PassThru -WindowStyle Hidden -RedirectStandardOutput C:\OEM\host.log -RedirectStandardError C:\OEM\host-error.log
+$server = Start-Process "$app\rc-host.exe" '--bind 127.0.0.1:9001 --h264' -PassThru -NoNewWindow -RedirectStandardOutput C:\OEM\host.log -RedirectStandardError C:\OEM\host-error.log
 Start-Sleep 5
+Check 'rc-host keeps running' ($server -and -not $server.HasExited)
 $viewer = Run "$app\rc-viewer.exe" '127.0.0.1:9001 --max-frames 30 --timeout 60 --input false --clipboard false --files false' 120
 Check 'remote control on this computer, 30 frames' ($viewer.Code -eq 0) (Tail $viewer)
-if ($viewer.Code -ne 0) { Say ((Get-Content C:\OEM\host.log, C:\OEM\host-error.log | Select-Object -Last 15) -join "`r`n") }
+if ($viewer.Code -ne 0) { Say ((Get-Content C:\OEM\host.log, C:\OEM\host-error.log -ErrorAction SilentlyContinue | Select-Object -Last 25) -join "`r`n") }
 $server | Stop-Process -Force -ErrorAction SilentlyContinue
 
 $state = "$env:USERPROFILE\.remotecraft"
