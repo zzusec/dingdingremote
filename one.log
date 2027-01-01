@@ -1,0 +1,10 @@
+-- do script abc -> one
+-- do script empty -> one
+-- do script chinese -> one
+-- do script up arrow -> one
+-- do script return char -> one
+-- post, Terminal in background
+-- post, window one raised, Terminal in background
+-- post, Terminal active, window one first
+-- fast text, 40 keys
+-- window two first

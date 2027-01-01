@@ -1,0 +1,60 @@
+26.7.3
+== open two windows
+w1=
+w2=
+pid=1191
+accessibility=1 post=1
+-- do script abc -> one
+test.sh: line 4:  1721 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+-- do script empty -> one
+test.sh: line 4:  1985 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+-- do script chinese -> one
+test.sh: line 4:  2246 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+-- do script up arrow -> one
+test.sh: line 4:  2686 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+-- do script return char -> one
+test.sh: line 4:  3075 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+-- post, Terminal in background
+Finder
+-- post, window one raised, Terminal in background
+test.sh: line 4:  3592 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+Finder
+-- post, Terminal active, window one first
+test.sh: line 4:  4073 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+Finder
+-- fast text, 40 keys
+-- window two first
+test.sh: line 4:  4526 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+== one
+-- do script abc -> one
+-- do script empty -> one
+-- do script chinese -> one
+-- do script up arrow -> one
+-- do script return char -> one
+-- post, Terminal in background
+-- post, window one raised, Terminal in background
+-- post, Terminal active, window one first
+-- fast text, 40 keys
+-- window two first
+== two
+-- do script abc -> one
+-- do script empty -> one
+-- do script chinese -> one
+-- do script up arrow -> one
+-- do script return char -> one
+-- post, Terminal in background
+-- post, window one raised, Terminal in background
+-- post, Terminal active, window one first
+-- fast text, 40 keys
+-- window two first
+== contents
+test.sh: line 4:  5092 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+== size
+test.sh: line 4:  5379 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+== cursor
+Optional(AXTextArea) Optional(<AXValue 0x70ca780f0> {value = location:646 length:0 type = kAXValueCFRangeType}) Optional(663) Optional(11) Optional(<AXValue 0x70ca781e0> {value = location:0 length:666 type = kAXValueCFRangeType})
+test.sh: line 4:  5966 Alarm clock: 14         perl -e 'alarm 20; exec @ARGV' osascript -e "$1" 2>&1
+
+real	0m20.158s
+user	0m0.046s
+sys	0m0.046s
