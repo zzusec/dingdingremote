@@ -9,10 +9,17 @@ shot() {
 python3 -c 'import PIL' 2>/dev/null || pip install -q --break-system-packages pillow
 start=$SECONDS
 last=""
+cut=""
 changed=$SECONDS
 while [ $((SECONDS - start)) -lt 3900 ]; do
     if [ -f shared/done.txt ]; then shot end; break; fi
     if [ "$(docker inspect -f '{{.State.Running}}' windows)" != true ]; then echo "the virtual machine stopped"; break; fi
+    if [ -z "$cut" ] && [ -f shared/result.txt ]; then
+        # Windows is installed, nothing more has to be downloaded. The shared folder is inside the container.
+        address="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' windows)"
+        sudo iptables -I DOCKER-USER -s "$address" -j REJECT && cut=1
+        echo "offline: $address" | tee -a results/progress.log
+    fi
     shot screen
     minute=$(((SECONDS - start) / 60))
     if [ -f shared/result.txt ] && [ $((minute % 2)) = 0 ]; then cp results/screen.jpg "results/at-$minute-min.jpg" 2>/dev/null; fi
@@ -25,7 +32,7 @@ while [ $((SECONDS - start)) -lt 3900 ]; do
         echo "no progress for 10 minutes" | tee -a results/progress.log
         break
     fi
-    sleep 30
+    sleep 10
 done
 docker logs windows 2>&1 | tr -d '\r' | tail -n 60 >results/machine.log
 echo "took $(((SECONDS - start) / 60)) min"

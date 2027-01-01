@@ -45,12 +45,7 @@ $os = Get-WmiObject Win32_OperatingSystem
 Say "$($os.Caption) $($os.CSDVersion) $($os.Version) $($os.OSArchitecture)"
 Check 'C runtime update' (Test-Path "$env:SystemRoot\System32\ucrtbase.dll")
 
-# Nothing but the shared folder. The app must not register test devices with the real service.
-netsh advfirewall set allprofiles state on | Out-Null
-netsh advfirewall firewall delete rule name=all dir=out | Out-Null
-netsh advfirewall firewall add rule name=share dir=out action=allow protocol=TCP remoteport=139,445 | Out-Null
-netsh advfirewall firewall add rule name=names dir=out action=allow protocol=UDP remoteport=53,137 | Out-Null
-netsh advfirewall set allprofiles firewallpolicy blockinbound,blockoutbound | Out-Null
+# wait.sh cuts the connection: the app must not register test devices with the real service.
 $reached = $false
 try { (New-Object Net.Sockets.TcpClient).Connect('1.1.1.1', 443); $reached = $true } catch {}
 Check 'internet is blocked' (-not $reached)
