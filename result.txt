@@ -6,12 +6,43 @@ ok    rc-host starts
 ok    rc-viewer starts
 ok    rc-daemon starts
 skip  hardware details: not in this version
-FAIL  the test itself: Parameter set cannot be resolved using the specified named parameters. 
-At C:\OEM\test.ps1:69 char:24
-+ $server = Start-Process <<<<  "$app\rc-host.exe" '--bind 127.0.0.1:9001 --h264' -PassThru -WindowStyle Hidden -RedirectStandardOutput C:\OEM\host.log -RedirectStandardError C:\OEM\host-error.log
-FAIL  remote control on this computer, 30 frames  (1) [2m2027-01-01T20:56:00.118164Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m connecting to 127.0.0.1:9001
-Error: No connection could be made because the target machine actively refused it. (os error 10061)
-
+ok    rc-host keeps running
+FAIL  remote control on this computer, 30 frames  (timeout) ll,"super_res":false,"target_bitrate":4000000,"video_presented_frames":0}
+[2m2027-01-01T21:07:51.900390Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=4244955889 epoch=1 event=progress stage=Decoded ms=1824
+[2m2027-01-01T21:07:53.110351Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m direct UDP P2P endpoint 172.30.0.2:55694 failed video verification; keeping relay/tunnel
+[2m2027-01-01T21:07:53.110351Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=4244955889 epoch=1 event=superseded stage=Decoded ms=3151
+[2m2027-01-01T21:07:53.110351Z[0m [32m INFO[0m [2mrc_viewer::startup[0m[2m:[0m video_start id=4244955889 epoch=0 event=path stage=Handshake ms=0
+[2m2027-01-01T21:07:58.257812Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:50130"]
+[2m2027-01-01T21:08:03.216796Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
+[2m2027-01-01T21:08:18.453125Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:55589"]
+[2m2027-01-01T21:08:23.415039Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
+[2m2027-01-01T21:08:53.449218Z[0m [32m INFO[0m [2mrc_viewer[0m[2m:[0m UDP P2P sending offer with candidates=["172.30.0.2:52440"]
+[2m2027-01-01T21:08:58.241210Z[0m [33m WARN[0m [2mrc_viewer[0m[2m:[0m UDP P2P timed out waiting for host UdpP2pAnswer
+[2m2027-01-01T21:07:50.305664Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m video_start id=4244955889 stage=sent ms=923 udp=false tunnel=true
+[2m2027-01-01T21:07:50.307617Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m direct UDP P2P media & fast-input active â†’ 172.30.0.2:61347 (handoff=true)
+[2m2027-01-01T21:07:50.356445Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m video_start id=4244955889 stage=sent ms=978 udp=true tunnel=true
+[2m2027-01-01T21:07:51.804687Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m adaptive fps: target now 22 fps
+[2m2027-01-01T21:07:58.618164Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m UDP P2P answer candidates=["172.30.0.2:62872"] peer_candidates=[172.30.0.2:50130]
+[2m2027-01-01T21:08:18.819335Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m UDP P2P answer candidates=["172.30.0.2:64036"] peer_candidates=[172.30.0.2:55589]
+[2m2027-01-01T21:08:53.814453Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m UDP P2P answer candidates=["172.30.0.2:63265"] peer_candidates=[172.30.0.2:52440]
+[2m2027-01-01T21:09:49.444335Z[0m [33m WARN[0m [2mrc_host[0m[2m:[0m UDP P2P answer send failed; keeping relay/tunnel
+[2m2027-01-01T21:09:49.445312Z[0m [33m WARN[0m [2mrc_host[0m[2m:[0m UDP P2P answer send failed; keeping relay/tunnel
+[2m2027-01-01T21:09:49.446289Z[0m [33m WARN[0m [2mrc_host[0m[2m:[0m UDP P2P answer send failed; keeping relay/tunnel
+[2m2027-01-01T21:09:49.444335Z[0m [33m WARN[0m [2mrc_host[0m[2m:[0m direct UDP P2P media disabled; falling back (relay_udp=false)
+[2m2027-01-01T21:09:49.469726Z[0m [32m INFO[0m [2mrc_host[0m[2m:[0m picture: captured 37 changed 8 sent 36 udp=Ok(false) 1280x768 4000000bps
+[OpenH264] this = 0x00000000005ef140, Warning:ParamValidationExt(), slice mode = SM_SIZELIMITED_SLICE, uiSliceSizeConstraint = 120000 ,uiMaxNalsize = 120000, will take uiMaxNalsize!
+[OpenH264] this = 0x00000000005ef140, Warning:ParamValidation(), AdaptiveQuant(1) is not supported yet for screen content, auto turned off
+[OpenH264] this = 0x00000000005ef140, Warning:ParamValidation(), BackgroundDetection(1) is not supported yet for screen content, auto turned off
+[OpenH264] this = 0x000000000064cc20, Warning:ParamValidationExt(), slice mode = SM_SIZELIMITED_SLICE, uiSliceSizeConstraint = 120000 ,uiMaxNalsize = 120000, will take uiMaxNalsize!
+[OpenH264] this = 0x000000000064cc20, Warning:ParamValidation(), AdaptiveQuant(1) is not supported yet for screen content, auto turned off
+[OpenH264] this = 0x000000000064cc20, Warning:ParamValidation(), BackgroundDetection(1) is not supported yet for screen content, auto turned off
+[OpenH264] this = 0x000000000064cd70, Warning:ParamValidationExt(), slice mode = SM_SIZELIMITED_SLICE, uiSliceSizeConstraint = 120000 ,uiMaxNalsize = 120000, will take uiMaxNalsize!
+[OpenH264] this = 0x000000000064cd70, Warning:ParamValidation(), AdaptiveQuant(1) is not supported yet for screen content, auto turned off
+[OpenH264] this = 0x000000000064cd70, Warning:ParamValidation(), BackgroundDetection(1) is not supported yet for screen content, auto turned off
+[OpenH264] this = 0x00000000080c3510, Warning:ParamVal
+idationExt(), slice mode = SM_SIZELIMITED_SLICE, uiSliceSizeConstraint = 120000 ,uiMaxNalsize = 120000, will take uiMaxNalsize!
+[OpenH264] this = 0x00000000080c3510, Warning:ParamValidation(), AdaptiveQuant(1) is not supported yet for screen content, auto turned off
+[OpenH264] this = 0x00000000080c3510, Warning:ParamValidation(), BackgroundDetection(1) is not supported yet for screen content, auto turned off
 ok    service: install
 ok    service: runs
 ok    service: remove

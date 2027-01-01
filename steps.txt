@@ -1,21 +1,2 @@
-logon Fri 01/01/2027 12:54:54.67 Docker
-test ended 12:56:22.94 code 0
-Get-Content : Cannot find path 'C:\OEM\host.log' because it does not exist.
-At C:\OEM\test.ps1:73 char:44
-+ if ($viewer.Code -ne 0) { Say ((Get-Content <<<<  C:\OEM\host.log, C:\OEM\hos
-t-error.log | Select-Object -Last 15) -join "`r`n") }
-    + CategoryInfo          : ObjectNotFound: (C:\OEM\host.log:String) [Get-Co 
-   ntent], ItemNotFoundException
-    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetCo 
-   ntentCommand
- 
-Get-Content : Cannot find path 'C:\OEM\host-error.log' because it does not exis
-t.
-At C:\OEM\test.ps1:73 char:44
-+ if ($viewer.Code -ne 0) { Say ((Get-Content <<<<  C:\OEM\host.log, C:\OEM\hos
-t-error.log | Select-Object -Last 15) -join "`r`n") }
-    + CategoryInfo          : ObjectNotFound: (C:\OEM\host-error.log:String) [ 
-   Get-Content], ItemNotFoundException
-    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetCo 
-   ntentCommand
- 
+logon Fri 01/01/2027 13:06:46.70 Docker
+test ended 13:10:10.93 code 0
