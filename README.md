@@ -1,4 +1,4 @@
-# v0.8.355 on Windows 7 SP1: passed
+# v0.8.357 on Windows 7 SP1: passed
 
 ```
 Microsoft Windows 7 Enterprise  Service Pack 1 6.1.7601 64-bit
@@ -11,7 +11,7 @@ ok    rc-daemon starts
 ok    hardware details
 {
   "boot": [
-    "2027-01-02 08:36"
+    "2027-01-02 10:11"
   ],
   "browsers": [
     "Internet Explorer 8.0.7601.17514"
@@ -39,13 +39,13 @@ ok    hardware details
     "SeaBIOS 1.17.0-debian-1.17.0-1 04/01/2014"
   ],
   "installed": [
-    "2027-01-02 08:36"
+    "2027-01-02 10:11"
   ],
   "language": [
     "en-US"
   ],
   "machine_id": [
-    "873ccf53-a437-4ad7-9436-cbd9f8e47d0d"
+    "25592fa0-3fac-41b3-9716-405e75256236"
   ],
   "memory": [
     "6 GiB"
@@ -60,7 +60,7 @@ ok    hardware details
     "ac"
   ],
   "product_id": [
-    "00392-914-0000007-85295"
+    "00392-914-0000007-85547"
   ],
   "storage": [
     "#1 · QEMU QEMU HARDDISK SCSI Disk Device"
@@ -99,4 +99,4 @@ ok    uninstaller
 
 ![window.png](window.png)
 
-https://github.com/zzusec/dingdingremote/actions/runs/53272043101
+https://github.com/zzusec/dingdingremote/actions/runs/53281806245

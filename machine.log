@@ -1,14 +1,7 @@
 ❯ Starting Windows for Docker v6.06...
 ❯ For support visit https://github.com/dockur/windows
-❯ CPU: Intel Xeon 6975P C | RAM: 15/16 GB | DISK: 108 GB (ext4) | KERNEL: 7.0.0-1021-aws
+❯ CPU: Intel Xeon 6975P C | RAM: 14/16 GB | DISK: 108 GB (ext4) | KERNEL: 7.0.0-1021-aws
 
-[1;34m❯ [1;36mDownloading Windows 7 Enterprise from files.dog...[0m
-[1;31m❯ ERROR: Failed to download https://files.dog/MSDN/Windows%207/en_windows_7_enterprise_with_sp1_x64_dvd_u_677651.iso : The response status is not successful. status=403.[0m
-[1;34m❯ [1;36mRetrying failed download in 5 seconds...[0m
-[1;34m❯ [1;36mRetrying Windows 7 Enterprise with a single connection...[0m
-[1;34m❯ [1;36mDownloading Windows 7 Enterprise from files.dog...[0m
-[1;31m❯ ERROR: Failed to download https://files.dog/MSDN/Windows%207/en_windows_7_enterprise_with_sp1_x64_dvd_u_677651.iso : 403: Forbidden.[0m
-[1;34m❯ [1;36mFailed to download Windows 7 Enterprise, will try another mirror now...[0m
 [1;34m❯ [1;36mDownloading Windows 7 Enterprise from bobpony.com...[0m
 10% → 20% → 30% → 40% → 50% → 60% → 70% → 80% → 90% → 100%
 [1;34m❯ [1;36mCreating overlay image...[0m
@@ -18,8 +11,8 @@
 [1;34m❯ [1;36mWriting overlay image...[0m
 [1;34m❯ [1;36mCreating a 40 GB growable disk image in raw format...[0m
 
-❯ Host: 172.17.0.2/16 (66f6ae96b25a)  |  DNS: 10.0.0.2
-❯ Guest: 172.30.0.2 (Windows)  |  Mode: NAT  |  MAC: 02:EC:73:8F:00:FD
+❯ Host: 172.17.0.2/16 (4fe81f368eee)  |  DNS: 10.0.0.2
+❯ Guest: 172.30.0.2 (Windows)  |  Mode: NAT  |  MAC: 02:EF:7B:5E:25:AD
 
 [1;34m❯ [1;36mBooting Windows (legacy) using QEMU v11.1.1...[0m
 
