@@ -1,4 +1,4 @@
-# v0.8.357 on Windows 7 SP1: passed
+# v0.8.365 on Windows 7 SP1: passed
 
 ```
 Microsoft Windows 7 Enterprise  Service Pack 1 6.1.7601 64-bit
@@ -11,7 +11,7 @@ ok    rc-daemon starts
 ok    hardware details
 {
   "boot": [
-    "2027-01-02 10:11"
+    "2027-01-02 13:29"
   ],
   "browsers": [
     "Internet Explorer 8.0.7601.17514"
@@ -23,8 +23,8 @@ ok    hardware details
     "4C / 4T"
   ],
   "cpu": [
-    "Intel(R) Xeon(R) 6975P-C · 2700 MHz",
-    "Intel64 Family 6 Model 173 Stepping 1"
+    "AMD EPYC 9V74 80-Core Processor · 2596 MHz",
+    "AMD64 Family 25 Model 17 Stepping 1"
   ],
   "displays": [
     "#1 · 1280 × 720"
@@ -39,13 +39,13 @@ ok    hardware details
     "SeaBIOS 1.17.0-debian-1.17.0-1 04/01/2014"
   ],
   "installed": [
-    "2027-01-02 10:11"
+    "2027-01-02 13:29"
   ],
   "language": [
     "en-US"
   ],
   "machine_id": [
-    "25592fa0-3fac-41b3-9716-405e75256236"
+    "96691ab4-3007-4709-aa31-e3a436352bf0"
   ],
   "memory": [
     "6 GiB"
@@ -60,7 +60,7 @@ ok    hardware details
     "ac"
   ],
   "product_id": [
-    "00392-914-0000007-85547"
+    "00392-914-0000007-85374"
   ],
   "storage": [
     "#1 · QEMU QEMU HARDDISK SCSI Disk Device"
@@ -91,12 +91,10 @@ ok    uninstaller
 
 ![at-10-min.jpg](at-10-min.jpg)
 
-![at-8-min.jpg](at-8-min.jpg)
-
 ![end.jpg](end.jpg)
 
 ![screen.jpg](screen.jpg)
 
 ![window.png](window.png)
 
-https://github.com/zzusec/dingdingremote/actions/runs/53281806245
+https://github.com/zzusec/dingdingremote/actions/runs/53302730417

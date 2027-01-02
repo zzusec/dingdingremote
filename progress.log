@@ -3,11 +3,11 @@
 3 min:  |  | 
 6 min: Booting from Hard Disk... |  | 
 offline: 172.17.0.2
-8 min: Booting from Hard Disk... | runtime update: 0 | 
-9 min: Booting from Hard Disk... | runtime update: 0 | logon Sat 01/02/2027 10:12:00.62 Docker
-9 min: Booting from Hard Disk... | ok    C runtime update | logon Sat 01/02/2027 10:12:00.62 Docker
-9 min: Booting from Hard Disk... | ok    internet is blocked | logon Sat 01/02/2027 10:12:00.62 Docker
-10 min: Booting from Hard Disk... | } | logon Sat 01/02/2027 10:12:00.62 Docker
-10 min: Booting from Hard Disk... | ok    rc-host keeps running | logon Sat 01/02/2027 10:12:00.62 Docker
-10 min: Booting from Hard Disk... | ok    main window opens | logon Sat 01/02/2027 10:12:00.62 Docker
-10 min: Booting from Hard Disk... | note  gui-error-gl.log: egui_glow: OpenGL: egui_glow requires opengl 2.0+.  | logon Sat 01/02/2027 10:12:00.62 Docker
+9 min: Booting from Hard Disk... | Windows is installed | 
+9 min: Booting from Hard Disk... | runtime update: 0 | 
+9 min: Booting from Hard Disk... | runtime update: 0 | logon Sat 01/02/2027 13:30:14.43 Docker
+10 min: Booting from Hard Disk... | ok    C runtime update | logon Sat 01/02/2027 13:30:14.43 Docker
+10 min: Booting from Hard Disk... | ok    internet is blocked | logon Sat 01/02/2027 13:30:14.43 Docker
+11 min: Booting from Hard Disk... | ok    rc-host keeps running | logon Sat 01/02/2027 13:30:14.43 Docker
+11 min: Booting from Hard Disk... | ok    service: remove | logon Sat 01/02/2027 13:30:14.43 Docker
+11 min: Booting from Hard Disk... | ok    main window opens | logon Sat 01/02/2027 13:30:14.43 Docker
