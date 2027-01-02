@@ -1,4 +1,4 @@
-# v0.8.352 on Windows 7 SP1: passed
+# v0.8.355 on Windows 7 SP1: passed
 
 ```
 Microsoft Windows 7 Enterprise  Service Pack 1 6.1.7601 64-bit
@@ -11,7 +11,7 @@ ok    rc-daemon starts
 ok    hardware details
 {
   "boot": [
-    "2027-01-02 04:25"
+    "2027-01-02 08:36"
   ],
   "browsers": [
     "Internet Explorer 8.0.7601.17514"
@@ -23,8 +23,8 @@ ok    hardware details
     "4C / 4T"
   ],
   "cpu": [
-    "AMD EPYC 9V45 96-Core Processor · 2596 MHz",
-    "AMD64 Family 26 Model 2 Stepping 1"
+    "Intel(R) Xeon(R) 6975P-C · 2700 MHz",
+    "Intel64 Family 6 Model 173 Stepping 1"
   ],
   "displays": [
     "#1 · 1280 × 720"
@@ -39,13 +39,13 @@ ok    hardware details
     "SeaBIOS 1.17.0-debian-1.17.0-1 04/01/2014"
   ],
   "installed": [
-    "2027-01-02 04:25"
+    "2027-01-02 08:36"
   ],
   "language": [
     "en-US"
   ],
   "machine_id": [
-    "3719b7b4-cf91-4bca-bb7e-872c899a384c"
+    "873ccf53-a437-4ad7-9436-cbd9f8e47d0d"
   ],
   "memory": [
     "6 GiB"
@@ -60,7 +60,7 @@ ok    hardware details
     "ac"
   ],
   "product_id": [
-    "00392-914-0000007-85939"
+    "00392-914-0000007-85295"
   ],
   "storage": [
     "#1 · QEMU QEMU HARDDISK SCSI Disk Device"
@@ -89,6 +89,8 @@ note  gui-error-gl.log: egui_glow: OpenGL: egui_glow requires opengl 2.0+.
 ok    uninstaller
 ```
 
+![at-10-min.jpg](at-10-min.jpg)
+
 ![at-8-min.jpg](at-8-min.jpg)
 
 ![end.jpg](end.jpg)
@@ -97,4 +99,4 @@ ok    uninstaller
 
 ![window.png](window.png)
 
-https://github.com/zzusec/dingdingremote/actions/runs/53247039700
+https://github.com/zzusec/dingdingremote/actions/runs/53272043101
